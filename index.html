@@ -38,7 +38,7 @@ input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border
 .pay label{display:flex;gap:8px;align-items:center;padding:7px 0}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.kp div{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--red);border-radius:6px;padding:10px}.kp b{display:block;font-size:20px;margin-top:2px}.kp span{font-size:12px;color:var(--mut)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.pb{height:8px;background:var(--red);border-radius:4px;min-width:2px}
+.pb{height:8px;background:var(--red);border-radius:4px;min-width:2px}:root{--cA:#84b9f3}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cA:#3c6db0}}:root[data-theme="dark"]{--cA:#3c6db0}.gvq tr:focus-within td:first-child{font-weight:700}.gxt tr:focus-within td:first-child{color:var(--red);font-weight:700}.cb{height:10px;border-radius:0 4px 4px 0;min-width:2px}.cbA{background:var(--cA)}.cbB{background:var(--blue)}.cr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.cr:first-child{border-top:0}.cd{display:grid;grid-template-columns:120px minmax(0,1fr) 84px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.cd:first-child{border-top:0}.cd.tt{font-weight:700;border-top:2px solid var(--bd);margin-top:4px}.lg2{display:flex;gap:14px;font-size:12px;color:var(--mut);align-items:center}.lg2 i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.ins{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .low{background:#f8cbcb;color:#9c0006}.hv:hover td{background:var(--soft)}.sm{font-size:12px;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:6px;opacity:0;transition:.25s;pointer-events:none;z-index:9}#toast.on{opacity:1}
 #ticket{display:none}
@@ -55,6 +55,7 @@ input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border
 <div id="exm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:12;align-items:center;justify-content:center" onclick="if(event.target==this)closeX()"><div class="card" style="width:min(420px,92vw);margin:0;padding:18px"><div style="font-size:34px;text-align:center">💾</div><div class="ttl" style="margin-top:6px;text-align:center">Antes de salir: verifica que todo esté guardado</div><div id="exb" style="line-height:1.5"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn g" onclick="closeX();expB()">⬇ Exportar respaldo ahora</button><button class="btn d" onclick="exitNow()">Salir</button><button class="btn k" onclick="cloudLogout()">Cerrar sesión</button><button class="btn k" onclick="closeX()">Volver</button></div></div></div>
 <div id="cdm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:12;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px" onclick="if(event.target==this)closeCD()"><div style="background:var(--card);color:var(--tx);border-radius:8px;width:min(680px,100%);padding:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="cdt" style="font-size:17px"></b><button class="btn k" onclick="closeCD()">Cerrar</button></div><div id="cdb"></div></div></div>
 <div id="login" style="position:fixed;inset:0;z-index:60;background:#101010;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto"><div style="width:min(380px,100%);background:var(--card);color:var(--tx);border-radius:10px;padding:22px;text-align:center"><img id="lgi" alt="" style="height:90px;background:#1f1f1f;border-radius:8px;padding:6px"><div style="margin-top:12px;font-size:20px;font-weight:700">Iniciar sesión</div><p class="sm" style="margin:4px 0 12px">Ingresa con el correo y la contraseña que te dio el administrador.</p><div id="lgf"><input id="lgE" type="email" placeholder="Correo" autocomplete="username" style="width:100%;margin-bottom:8px"><input id="lgP" type="password" placeholder="Contraseña" autocomplete="current-password" style="width:100%;margin-bottom:10px" onkeydown="if(event.key=='Enter')doLogin()"><button class="btn g" style="width:100%;padding:10px" onclick="doLogin()">Entrar</button><p style="margin:10px 0 0"><a href="#" onclick="doReset();return false" class="sm">¿Olvidaste tu contraseña?</a></p></div><p id="lgm" class="sm" style="min-height:20px;margin:10px 0 0"></p></div></div>
+<div id="pinl" style="display:none;position:fixed;inset:0;z-index:70;background:#101010;align-items:center;justify-content:center;padding:16px;overflow:auto"><div style="width:min(340px,100%);background:var(--card);color:var(--tx);border-radius:10px;padding:22px;text-align:center"><img id="pli" alt="" style="height:80px;background:#1f1f1f;border-radius:8px;padding:6px"><div id="plt" style="margin-top:10px;font-size:20px;font-weight:700">Ingresa tu PIN</div><p id="pls" class="sm" style="margin:4px 0 10px"></p><div id="pld" style="display:flex;justify-content:center;gap:10px;margin:8px 0 14px;min-height:18px"></div><div id="plk" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:0 auto"></div><p id="plm" class="sm" style="min-height:20px;margin:10px 0 0;color:var(--red)"></p><p id="plf" style="margin:4px 0 0"></p></div></div>
 <div id="rcm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:12;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px" onclick="if(event.target==this)closeRC()"><div style="background:var(--card);color:var(--tx);border-radius:8px;width:min(680px,100%);padding:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="rct" style="font-size:17px"></b><button class="btn k" onclick="closeRC()">Cerrar</button></div><div id="rcb"></div></div></div>
 <div id="gvm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:12;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px" onclick="if(event.target==this)gvClose()"><div style="background:var(--card);color:var(--tx);border-radius:8px;width:min(640px,100%);padding:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:17px">🛒 Registrar venta de gaseosas</b><button class="btn k" onclick="gvClose()">Cerrar</button></div><div id="gvb"></div></div></div>
 <div id="toast"></div><div id="ticket"></div>
@@ -79,11 +80,11 @@ function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTime
 function clock(){const d=new Date();if(!$('#hf').value)$('#hf').value=today();$('#hh').value=d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}
 function hfChg(){const f=$('#hf');if(!f.value)f.value=today();f.style.outline=f.value!=today()?'2px solid #f59e0b':''}
 clock();setInterval(clock,20000);
-const NAV=[['v','🛒','Ventas'],['p','📦','Productos'],['i','🧊','Inventario'],['r','📊','Reportes'],['m','💰','Contabilidad'],['g','🥤','Contabilidad Gaseosas'],['a','📋','Artículos'],['c','⚙️','Configuración'],['x','⏻','Salir']];
+const NAV=[['v','🛒','Ventas'],['p','📦','Productos'],['i','🧊','Inventario'],['r','📊','Reportes'],['q','📈','Comparaciones'],['m','💰','Contabilidad'],['g','🥤','Contabilidad Gaseosas'],['a','📋','Artículos'],['c','⚙️','Configuración'],['x','⏻','Salir']];
 var vAsk=true;
 function go(v){if(v=='x')return askExit();const pv=view;view=v;pend='';rem();applyBrand();$('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==v?'on':''}" onclick="go('${n[0]}')"><span class="em">${n[1]}</span>${n[2]}</button>`).join('');
-const T={v:['Registro de Venta','Ingresa los productos, la cantidad y registra la venta'],p:['Productos','Edita nombres, categorías y precios'],i:['Inventario','Controla las existencias'],r:['Reportes','Informes de ventas por período'],m:['Contabilidad','Ingresos y egresos del negocio'],g:['Contabilidad Gaseosas','Registro de gaseosas vendidas por fecha'],a:['Artículos','Lista de artículos con valor unitario'],c:['Configuración','Vendedores e impuestos']}[v];
-$('#vt').textContent=T[0];$('#vs').textContent=T[1];({v:vV,p:()=>{vP(0);rCC()},i:()=>vP(1),r:vR,m:vM,g:vG,a:vA,c:vC})[v]();
+const T={v:['Registro de Venta','Ingresa los productos, la cantidad y registra la venta'],p:['Productos','Edita nombres, categorías y precios'],i:['Inventario','Controla las existencias'],r:['Reportes','Informes de ventas por período'],q:['Comparaciones','Compara ventas y gastos por mes, por día y por categoría'],m:['Contabilidad','Ingresos y egresos del negocio'],g:['Contabilidad Gaseosas','Registro de gaseosas vendidas por fecha'],a:['Artículos','Lista de artículos con valor unitario'],c:['Configuración','Vendedores e impuestos']}[v];
+$('#vt').textContent=T[0];$('#vs').textContent=T[1];({v:vV,p:()=>{vP(0);rCC()},i:()=>vP(1),r:vR,q:vQ,m:vM,g:vG,a:vA,c:vC})[v]();
 if(v=='v'&&(pv!='v'||vAsk)){vAsk=false;askDate('e')}}
 /* ---------- VENTAS ---------- */
 function vV(){ccId={};ccDirty={};$('#app').innerHTML=`<div class="g3"><div>
@@ -175,12 +176,17 @@ ${inv?'<p class="sm">Se marcan en rojo los productos con 5 unidades o menos. El 
 function np(){const n=$('#nn').value.trim();if(!n)return toast('Escribe el nombre');S.p.push({id:uid(),n,c:$('#nc').value,pr:+$('#np').value||0,s:+$('#ns').value||0});save();go('p')}
 function dp(id){if(pend!='p'+id){pend='p'+id;return go('p')}S.p=S.p.filter(x=>x.id!=id);cart=cart.filter(x=>x.id!=id);save();go('p')}
 /* ---------- REPORTES ---------- */
+/* filtro de Reportes por mes */
+function rMonthEnd(m){const p=m.split('-').map(Number);return m+'-'+String(new Date(p[0],p[1],0).getDate()).padStart(2,'0')}
+function rMesSel(){const ms=[...new Set([...S.sales.map(x=>String(x.f).slice(0,7)),today().slice(0,7)])].sort().reverse(),sel=ms.find(m=>R.a==m+'-01'&&R.b==rMonthEnd(m))||'';
+return`<div><label class="f">Mes</label><select onchange="rMes(this.value)" style="min-width:170px"><option value="">Elegir mes…</option>${ms.map(m=>`<option value="${m}" ${m==sel?'selected':''}>${cmpName(m)}</option>`).join('')}</select></div>`}
+function rMes(m){if(!m)return;R.a=m+'-01';R.b=rMonthEnd(m);vR()}
 function vR(){if(!R.a){R.a=today().slice(0,8)+'01';R.b=today()}
 const L=S.sales.filter(s=>s.f>=R.a&&s.f<=R.b),T=L.reduce((a,s)=>a+s.to,0),U=L.reduce((a,s)=>a+s.it.reduce((x,i)=>x+i.q,0),0),cr=L.filter(s=>s.tv=='Crédito').reduce((a,s)=>a+s.to,0);
 const G=(f)=>{const m={};L.forEach(s=>f(s).forEach(([k,u,v])=>{m[k]=m[k]||[0,0];m[k][0]+=u;m[k][1]+=v}));return Object.entries(m).sort((a,b)=>b[1][1]-a[1][1])};
 const item=s=>s.it.map(i=>[i,i.q,i.pr*i.q*(s.su?s.to/s.su:0)]);
 const tb=(t,rows,h,bu,clk)=>{if(clk)RCL=rows.map(r=>r[0]);const ix=bu?0:1,tu=rows.reduce((a,r)=>a+r[1][0],0),mx=Math.max(1,...rows.map(r=>r[1][ix]));return`<div class="card"><div class="ttl">${t}${clk?' <span class="sm" style="font-weight:400">· toca una categoría para ver el detalle</span>':''}</div><div class="tw"><table><thead><tr><th>${h}</th><th class="r">Unid.</th><th class="r">Total</th><th class="r">${bu?'% unid.':'%'}</th><th style="width:25%"></th></tr></thead><tbody>${rows.map((r,i)=>`<tr${clk?` class="hv" style="cursor:pointer" title="Ver las ventas de esta categoría" onclick="catSales(${i})"`:''}><td>${esc(r[0])}</td><td class="r">${r[1][0]}</td><td class="r">${$$(r[1][1])}</td><td class="r">${bu?(tu?(r[1][0]/tu*100).toFixed(1).replace('.',','):'0')+'%':(T?Math.round(r[1][1]/T*100):0)+'%'}</td><td><div class="pb" style="width:${r[1][ix]/mx*100}%"></div></td></tr>`).join('')||'<tr><td colspan="5" class="sm">Sin ventas en el período</td></tr>'}</tbody></table></div></div>`};
-$('#app').innerHTML=`<div class="card row"><div><label class="f">Desde</label><input type="date" value="${R.a}" onchange="R.a=this.value;vR()"></div><div><label class="f">Hasta</label><input type="date" value="${R.b}" onchange="R.b=this.value;vR()"></div><button class="btn k" onclick="cp()" style="margin-top:16px">📋 Copiar CSV</button></div>
+$('#app').innerHTML=`<div class="card row">${rMesSel()}<div><label class="f">Desde</label><input type="date" value="${R.a}" onchange="R.a=this.value;vR()"></div><div><label class="f">Hasta</label><input type="date" value="${R.b}" onchange="R.b=this.value;vR()"></div><button class="btn k" onclick="cp()" style="margin-top:16px">📋 Copiar CSV</button></div>
 <div class="kp"><div><span>Total vendido</span><b>${$$(T)}</b></div><div><span>N° de ventas</span><b>${L.length}</b></div><div><span>Ticket promedio</span><b>${$$(L.length?T/L.length:0)}</b></div><div><span>Unidades vendidas</span><b>${U}</b></div><div><span>Descuentos</span><b>${$$(L.reduce((a,s)=>a+s.dv,0))}</b></div><div><span>Ventas a crédito</span><b>${$$(cr)}</b></div></div>
 <div class="g2">${tb('Por categoría',G(s=>item(s).map(([i,u,v])=>[i.c,u,v])),'Categoría',false,1)}${tb('Por forma de pago',G(s=>[[s.fp,0,s.to]]),'Forma de pago')}</div>${wkHTML(L,T)}${gmHTML()}
 ${tb('Por producto (más vendidos)',G(s=>item(s).map(([i,u,v])=>[i.n,u,v])).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]),'Producto',true)}
@@ -213,6 +219,295 @@ function an(id){if(pend!='s'+id){pend='s'+id;return vR()}const s=S.sales.find(x=
 function cp(){const L=S.sales.filter(s=>s.f>=R.a&&s.f<=R.b),rows=['venta,fecha,hora,cliente,vendedor,tipo,pago,producto,categoria,cantidad,precio,total_venta'];
 L.forEach(s=>s.it.forEach(i=>rows.push([s.id,s.f,s.h,s.cl,s.vd,s.tv,s.fp,i.n,i.c,i.q,i.pr,s.to].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))));
 try{navigator.clipboard.writeText(rows.join('\n')).then(()=>toast('CSV copiado, pégalo en Excel'),()=>toast('No se pudo copiar'))}catch(e){toast('No se pudo copiar')}}
+/* ---------- COMPARACIONES POR MESES ---------- */
+var CMP={a:'',b:'',t:'m',k:'',mv:'t',g:'',da:'',db:''};
+function cmpMonths(){return [...new Set(S.sales.map(s=>String(s.f).slice(0,7)))].sort()}
+function cmpName(m){const p=m.split('-'),t=new Date(+p[0],+p[1]-1,1).toLocaleDateString('es-CO',{month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}
+function cmpData(m){const p=m.split('-').map(Number),D=new Date(p[0],p[1],0).getDate(),cur=today().slice(0,7),d=m==cur?Math.min(D,+today().slice(8,10)):D,c={};let T=0,U=0,n=0;
+S.sales.forEach(s=>{if(String(s.f).slice(0,7)!=m)return;n++;const f=s.su?s.to/s.su:1;(s.it||[]).forEach(i=>{const o=c[i.c]=c[i.c]||{u:0,t:0},v=i.pr*i.q*f;o.u+=i.q;o.t+=v;T+=v;U+=i.q})});
+return{m,D,d,c,T,U,n,part:d<D}}
+function cmpSel(ms){const o=v=>ms.map(m=>`<option value="${m}" ${m==v?'selected':''}>${cmpName(m)}</option>`).join('');
+return`<div><label class="f">Mes base</label><select onchange="CMP.a=this.value;vQ()">${o(CMP.a)}</select></div><div><label class="f">Comparar con</label><select onchange="CMP.b=this.value;vQ()">${o(CMP.b)}</select></div>`}
+function vQm(){const ms=cmpMonths();
+if(ms.length<2){$('#qb').innerHTML=`<div class="card"><div class="ttl">📈 Comparaciones por meses</div><p>Necesitas ventas registradas en al menos 2 meses distintos para poder comparar. Meses con ventas hasta ahora: <b>${ms.length?ms.map(cmpName).join(', '):'ninguno'}</b>.</p></div>`;return}
+if(!ms.includes(CMP.a)||!ms.includes(CMP.b)){CMP.a=ms[ms.length-2];CMP.b=ms[ms.length-1]}
+if(CMP.a==CMP.b){$('#qb').innerHTML=`<div class="card row">${cmpSel(ms)}<span class="sm">Elige dos meses distintos para compararlos.</span></div>`;return}
+const A=cmpData(CMP.a),B=cmpData(CMP.b),nA=cmpName(A.m),nB=cmpName(B.m),z={u:0,t:0},
+r1=n=>Math.round(n/100)*100,r3=n=>Math.round(n/1000)*1000,sg=n=>(n<0?'−':'+')+$$(Math.abs(n)),pc=v=>Math.abs(v)<0.0005?'0,0%':(v<0?'−':'+')+(Math.abs(v)*100).toFixed(1).replace('.',',')+'%',aw=v=>Math.abs(v)<0.0005?'= ':v<0?'▼ ':'▲ ',
+ks=[...new Set([...Object.keys(A.c),...Object.keys(B.c)])],
+rows=ks.map(k=>{const a=A.c[k]||z,b=B.c[k]||z,od=a.t/A.d,nd=b.t/B.d;return{n:k,a,b,od,nd,v:od>0?nd/od-1:null,pa:od*A.D,pb:nd*B.D,ou:a.u/A.d,nu:b.u/B.d,otk:a.u?a.t/a.u:0,ntk:b.u?b.t/b.u:0}}).sort((x,y)=>(y.od+y.nd)-(x.od+x.nd)),
+TT={od:A.T/A.d,nd:B.T/B.d,pa:A.T/A.d*A.D,pb:B.T/B.d*B.D};TT.v=TT.od>0?TT.nd/TT.od-1:0;
+const dif=TT.pb-TT.pa,rv=rows.filter(r=>r.v!==null),worst=rv.slice().sort((x,y)=>x.v-y.v)[0],best=rv.slice().sort((x,y)=>y.v-x.v)[0],
+dn=X=>cmpName(X.m)+': '+(X.part?X.d+' de '+X.D+' días (mes en curso)':X.D+' días')+' · '+X.n+' ventas';
+const kp=(l,v,d,c)=>`<div${c?` style="border-left-color:${c}"`:''}><span>${l}</span><b style="${v.length>14?'font-size:16px':''}">${v}</b><span>${d}</span></div>`;
+const KP=kp('Venta diaria (todas las categorías)',$$(r1(TT.nd)),aw(TT.v)+pc(TT.v)+' · '+esc(nA)+': '+$$(r1(TT.od)),TT.v<0?'var(--red)':'var(--grn)')
++kp(B.part?'Cierre proyectado de '+esc(nB):'Total de '+esc(nB),$$(r3(TT.pb)),aw(dif)+(TT.pa>0?pc(TT.pb/TT.pa-1):'')+' · '+esc(nA)+': '+$$(r3(TT.pa)),dif<0?'var(--red)':'var(--grn)')
++(worst&&worst.v<0?kp('Mayor caída diaria',esc(worst.n),aw(worst.v)+pc(worst.v)+' · '+$$(r1(worst.od))+' a '+$$(r1(worst.nd))+' por día','var(--red)'):kp('Mayor caída diaria','Ninguna','Ninguna categoría baja','var(--grn)'))
++(best&&best.v>0?kp('Mayor alza diaria',esc(best.n),aw(best.v)+pc(best.v)+' · '+$$(r1(best.od))+' a '+$$(r1(best.nd))+' por día','var(--grn)'):kp('Mayor alza diaria','Ninguna','Ninguna categoría sube','var(--red)'));
+/* grafico 1: venta promedio por dia */
+const mx=Math.max(1,...rows.map(r=>Math.max(r.od,r.nd))),
+bar=(cls,v,mes,u,d,k)=>`<div style="display:flex;align-items:center;gap:8px"><div class="cb ${cls}" style="width:${v/mx*72}%" title="${esc(k)} · ${esc(mes)}: ${$$(r1(v))} por día (${u} unidades en ${d} días)"></div><span style="font-size:12px;white-space:nowrap">${$$(r1(v))}</span></div>`,
+C1=rows.map(r=>`<div class="cr"><div>${esc(r.n)}</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0">${bar('cbA',r.od,nA,r.a.u,A.d,r.n)}${bar('cbB',r.nd,nB,r.b.u,B.d,r.n)}</div></div>`).join('');
+/* grafico 2: cambio porcentual */
+const vals=rv.map(r=>r.v*100).concat([TT.v*100]),lo=Math.max(-100,Math.min(-10,Math.floor(Math.min(...vals)/10)*10)),hi=Math.min(100,Math.max(10,Math.ceil(Math.max(...vals)/10)*10)),span=hi-lo,zp=-lo/span*100,
+drow=(lab,v,tot,tip)=>{if(v===null)return`<div class="cd"><div>${esc(lab)}</div><div class="sm">Sin ventas en ${esc(nA)}</div><div class="r">nuevo</div></div>`;
+const w=Math.min(Math.abs(v*100),v<0?-lo:hi)/span*100;
+return`<div class="cd${tot?' tt':''}"><div>${esc(lab)}</div><div style="position:relative;height:14px"><div style="position:absolute;top:-4px;bottom:-4px;left:${zp}%;width:1px;background:var(--mut)"></div><div title="${esc(tip)}" style="position:absolute;top:2px;height:10px;width:${w}%;left:${v<0?zp-w:zp}%;background:${v<0?'var(--red)':'var(--grn)'};border-radius:${v<0?'4px 0 0 4px':'0 4px 4px 0'}"></div></div><div class="r" style="white-space:nowrap">${aw(v)+pc(v)}</div></div>`},
+C2=rows.slice().sort((x,y)=>(y.v===null?-1e9:y.v)-(x.v===null?-1e9:x.v)).map(r=>drow(r.n,r.v,false,$$(r1(r.od))+' a '+$$(r1(r.nd))+' por día')).join('')+drow('Total',TT.v,true,$$(r1(TT.od))+' a '+$$(r1(TT.nd))+' por día');
+/* tabla de cierre */
+let H=`<thead><tr><th>Categoría</th><th class="r">${esc(nA)}${A.part?' (proyectado)':''}</th>${B.part?`<th class="r">${esc(nB)} real a hoy</th>`:''}<th class="r">${esc(nB)}${B.part?' (proyectado)':''}</th><th class="r">Diferencia</th><th class="r">Cambio</th></tr></thead><tbody>`;
+rows.forEach(r=>{const d=r.pb-r.pa;H+=`<tr><td>${esc(r.n)}</td><td class="r">${$$(r3(r.pa))}</td>${B.part?`<td class="r">${$$(r3(r.b.t))}</td>`:''}<td class="r">${$$(r3(r.pb))}</td><td class="r">${sg(r3(d))}</td><td class="r">${r.pa>0?aw(d)+pc(r.pb/r.pa-1):'nuevo'}</td></tr>`});
+H+=`<tr style="font-weight:700"><td>Total</td><td class="r">${$$(r3(TT.pa))}</td>${B.part?`<td class="r">${$$(r3(B.T))}</td>`:''}<td class="r">${$$(r3(TT.pb))}</td><td class="r">${sg(r3(dif))}</td><td class="r">${TT.pa>0?aw(dif)+pc(TT.pb/TT.pa-1):''}</td></tr></tbody>`;
+/* tabla de unidades y precio */
+let H2=`<thead><tr><th>Categoría</th><th class="r">Unid./día ${esc(nA)}</th><th class="r">Unid./día ${esc(nB)}</th><th class="r">Cambio</th><th class="r">Precio prom. ${esc(nA)}</th><th class="r">Precio prom. ${esc(nB)}</th></tr></thead><tbody>`;
+rows.forEach(r=>{const uv=r.ou>0?r.nu/r.ou-1:null;H2+=`<tr><td>${esc(r.n)}</td><td class="r">${r.ou.toFixed(1).replace('.',',')}</td><td class="r">${r.nu.toFixed(1).replace('.',',')}</td><td class="r">${uv===null?'nuevo':aw(uv)+pc(uv)}</td><td class="r">${r.a.u?$$(r1(r.otk)):'—'}</td><td class="r">${r.b.u?$$(r1(r.ntk)):'—'}</td></tr>`});
+H2+='</tbody>';
+/* lecturas */
+const ins=[],up=A.U?(B.U/B.d)/(A.U/A.d)-1:0,tkA=A.U?A.T/A.U:0,tkB=B.U?B.T/B.U:0,pr=tkA?tkB/tkA-1:0;
+ins.push(Math.abs(pr)<0.03?`El precio promedio por unidad casi no cambia (${pc(pr)}): la variación es de volumen. Las unidades por día pasan de ${(A.U/A.d).toFixed(1).replace('.',',')} a ${(B.U/B.d).toFixed(1).replace('.',',')} (${pc(up)}).`:`El precio promedio por unidad cambia ${pc(pr)} y las unidades por día ${pc(up)}.`);
+const mv=rows.slice().sort((x,y)=>Math.abs(y.pb-y.pa)-Math.abs(x.pb-x.pa))[0];
+if(mv&&dif!==0){const sh=(mv.pb-mv.pa)/dif;if(sh>0.3)ins.push(`${esc(mv.n)} explica ${sh>1?'más que toda':Math.round(sh*100)+'% de'} la ${dif<0?'caída':'alza'} ${B.part?'proyectada':'total'}: ${sg(r3(mv.pb-mv.pa))} de ${sg(r3(dif))}.`)}
+const tA=rows.slice().sort((x,y)=>y.pa-x.pa)[0],tB=rows.slice().sort((x,y)=>y.pb-x.pb)[0];
+ins.push(tA&&tB&&tA.n!=tB.n?`${esc(tB.n)} pasa al primer lugar en ventas y desplaza a ${esc(tA.n)}.`:tA?`${esc(tA.n)} sigue siendo la categoría que más vende.`:'');
+const ups=rv.filter(r=>r.v>=0.03),dns=rv.filter(r=>r.v<=-0.03),ls=a=>a.map(r=>esc(r.n)+' ('+pc(r.v)+')').join(', ');
+if(ups.length||dns.length)ins.push((ups.length?'Suben por día: '+ls(ups)+'. ':'')+(dns.length?'Bajan por día: '+ls(dns)+'.':''));
+if(B.part||A.part)ins.push(`El mes en curso se proyecta con el promedio de los días corridos; los días que faltan pueden vender distinto, así que el cierre real puede quedar por encima o por debajo.`);
+$('#qb').innerHTML=`<div class="card row">${cmpSel(ms)}<span class="sm" style="flex:1;min-width:220px">${esc(dn(A))}<br>${esc(dn(B))}</span></div>
+<div class="kp">${KP}</div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="ttl" style="margin-bottom:2px">Venta promedio por día</div><p class="sm" style="margin:2px 0 8px">Los meses no tienen los mismos días, por eso se compara el promedio diario.</p></div><div class="lg2"><span><i style="background:var(--cA)"></i>${esc(nA)}</span><span><i style="background:var(--blue)"></i>${esc(nB)}</span></div></div>${C1}</div>
+<div class="card"><div class="ttl" style="margin-bottom:2px">Cambio de la venta diaria</div><p class="sm" style="margin:2px 0 8px">${esc(nB)} contra ${esc(nA)}, de mayor alza a mayor caída.</p>${C2}</div>
+<div class="card"><div class="ttl" style="margin-bottom:2px">${B.part?'Cierre proyectado de '+esc(nB):'Total por categoría'}</div><p class="sm" style="margin:2px 0 8px">${B.part?'Si los días que faltan se venden al promedio de los días ya registrados.':'Ventas totales de cada mes.'}</p><div class="tw"><table>${H}</table></div></div>
+<div class="card"><div class="ttl" style="margin-bottom:2px">Unidades y precio promedio</div><p class="sm" style="margin:2px 0 8px">Sirve para ver si la variación viene de cuántas unidades se venden o del precio.</p><div class="tw"><table>${H2}</table></div></div>
+<div class="card"><div class="ttl">Lo que se ve</div><ul class="ins">${ins.filter(Boolean).map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<p class="sm">Los totales incluyen descuentos e impuestos, igual que en Reportes. Promedios por día redondeados a la centena. Solo aparecen los meses que tienen ventas registradas.</p>`}
+
+/* ---- submenu: Por mes / Por categoría ---- */
+function vQ(){$('#app').innerHTML=`<div class="chips" style="margin-bottom:12px">${[['m','📅 Por mes'],['d','📆 Por día'],['w','🗓️ Semanas'],['c','🏷️ Por categoría'],['g','💸 Gastos']].map(t=>`<span class="chip ${t[0]==CMP.t?'on':''}" style="font-size:14px;padding:9px 16px" onclick="CMP.t='${t[0]}';vQ()">${t[1]}</span>`).join('')}</div><div id="qb"></div>`;CMP.t=='w'?vQw():CMP.t=='g'?vQg():CMP.t=='c'?vQc():CMP.t=='d'?vQd():vQm()}
+function cmpGuard(ms,w){w=w||['ventas registradas','Meses con ventas'];if(ms.length<2){$('#qb').innerHTML=`<div class="card"><div class="ttl">📈 Comparaciones por meses</div><p>Necesitas ${w[0]} en al menos 2 meses distintos para poder comparar. ${w[1]} hasta ahora: <b>${ms.length?ms.map(cmpName).join(', '):'ninguno'}</b>.</p></div>`;return 1}
+if(!ms.includes(CMP.a)||!ms.includes(CMP.b)){CMP.a=ms[ms.length-2];CMP.b=ms[ms.length-1]}
+if(CMP.a==CMP.b){$('#qb').innerHTML=`<div class="card row">${cmpSel(ms)}<span class="sm">Elige dos meses distintos para compararlos.</span></div>`;return 1}return 0}
+function cmpProd(m,k){const o={};S.sales.forEach(s=>{if(String(s.f).slice(0,7)!=m)return;const f=s.su?s.to/s.su:1;(s.it||[]).forEach(i=>{if(i.c!=k)return;const r=o[i.n]=o[i.n]||{u:0,t:0};r.u+=i.q;r.t+=i.pr*i.q*f})});return o}
+function vQc(){const ms=cmpMonths();if(cmpGuard(ms))return;
+const A=cmpData(CMP.a),B=cmpData(CMP.b),nA=cmpName(A.m),nB=cmpName(B.m),z={u:0,t:0},
+sg=n=>(n<0?'−':'+')+$$(Math.abs(n)),pc=v=>Math.abs(v)<0.0005?'0,0%':(v<0?'−':'+')+(Math.abs(v)*100).toFixed(1).replace('.',',')+'%',aw=v=>Math.abs(v)<0.0005?'= ':v<0?'▼ ':'▲ ',
+sh=(t,T)=>T>0?(t/T*100).toFixed(1).replace('.',',')+'%':'0%',cl=v=>v<0?'var(--red)':v>0?'var(--grn)':'inherit',
+cg=(x,y)=>{if(x>0){const v=y/x-1;return aw(v)+pc(v)}return y>0?'nuevo':'—'},
+r1=n=>Math.round(n/100)*100,
+ks=[...new Set([...Object.keys(A.c),...Object.keys(B.c)])].sort((x,y)=>((B.c[y]||z).t+(A.c[y]||z).t)-((B.c[x]||z).t+(A.c[x]||z).t));
+/* 1) comparacion lado a lado */
+let H=`<thead><tr><th rowspan="2">Categoría</th><th colspan="3" class="c">${esc(nA)}</th><th colspan="3" class="c">${esc(nB)}</th><th colspan="3" class="c">Cambio</th></tr><tr><th class="r">Unid.</th><th class="r">Total</th><th class="r">%</th><th class="r">Unid.</th><th class="r">Total</th><th class="r">%</th><th class="r">Diferencia</th><th class="r">Total</th><th class="r">Por día</th></tr></thead><tbody>`;
+ks.forEach(k=>{const a=A.c[k]||z,b=B.c[k]||z,d=b.t-a.t;H+=`<tr><td>${esc(k)}</td><td class="r">${a.u}</td><td class="r">${$$(a.t)}</td><td class="r">${sh(a.t,A.T)}</td><td class="r">${b.u}</td><td class="r">${$$(b.t)}</td><td class="r">${sh(b.t,B.T)}</td><td class="r" style="color:${cl(d)};white-space:nowrap">${sg(d)}</td><td class="r" style="white-space:nowrap">${cg(a.t,b.t)}</td><td class="r" style="white-space:nowrap">${cg(a.t/A.d,b.t/B.d)}</td></tr>`});
+const dT=B.T-A.T;
+H+=`<tr style="font-weight:700"><td>Total</td><td class="r">${A.U}</td><td class="r">${$$(A.T)}</td><td class="r">100%</td><td class="r">${B.U}</td><td class="r">${$$(B.T)}</td><td class="r">100%</td><td class="r" style="color:${cl(dT)};white-space:nowrap">${sg(dT)}</td><td class="r" style="white-space:nowrap">${cg(A.T,B.T)}</td><td class="r" style="white-space:nowrap">${cg(A.T/A.d,B.T/B.d)}</td></tr></tbody>`;
+/* 2) barras de totales */
+const mx=Math.max(1,...ks.map(k=>Math.max((A.c[k]||z).t,(B.c[k]||z).t))),
+bar=(cls,t,mes,u,k)=>`<div style="display:flex;align-items:center;gap:8px"><div class="cb ${cls}" style="width:${Math.max(0,t)/mx*72}%" title="${esc(k)} · ${esc(mes)}: ${$$(t)} (${u} unidades)"></div><span style="font-size:12px;white-space:nowrap">${$$(t)}</span></div>`,
+C1=ks.map(k=>{const a=A.c[k]||z,b=B.c[k]||z;return`<div class="cr"><div>${esc(k)}</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0">${bar('cbA',a.t,nA,a.u,k)}${bar('cbB',b.t,nB,b.u,k)}</div></div>`}).join('');
+/* 3) todos los meses registrados */
+const MD=ms.map(cmpData),kk=[...new Set(MD.flatMap(x=>Object.keys(x.c)))].sort((x,y)=>MD.reduce((q,m)=>q+((m.c[y]||z).t-(m.c[x]||z).t),0)),mv=CMP.mv=='u'?'u':'t',fm=v=>mv=='u'?String(v):$$(v);
+let H3=`<thead><tr><th>Categoría</th>${MD.map(m=>`<th class="r" style="white-space:nowrap${m.m==A.m||m.m==B.m?';box-shadow:inset 0 -3px 0 var(--blue)':''}">${esc(cmpName(m.m))}${m.part?' *':''}</th>`).join('')}</tr></thead><tbody>`;
+kk.forEach(k=>{H3+=`<tr><td>${esc(k)}</td>${MD.map(m=>`<td class="r" style="white-space:nowrap">${fm((m.c[k]||z)[mv])}</td>`).join('')}</tr>`});
+H3+=`<tr style="font-weight:700"><td>Total</td>${MD.map(m=>`<td class="r" style="white-space:nowrap">${fm(mv=='u'?m.U:m.T)}</td>`).join('')}</tr></tbody>`;
+const part=MD.filter(m=>m.part).map(m=>cmpName(m.m)+': '+m.d+' de '+m.D+' días').join(' · ');
+/* 4) detalle por producto de una categoria */
+if(!ks.includes(CMP.k))CMP.k=ks[0];
+const PA=cmpProd(A.m,CMP.k),PB=cmpProd(B.m,CMP.k),pk=[...new Set([...Object.keys(PA),...Object.keys(PB)])].sort((x,y)=>((PB[y]||z).t+(PA[y]||z).t)-((PB[x]||z).t+(PA[x]||z).t));
+let H4=`<thead><tr><th>Producto</th><th class="r">Unid. ${esc(nA)}</th><th class="r">Total ${esc(nA)}</th><th class="r">Unid. ${esc(nB)}</th><th class="r">Total ${esc(nB)}</th><th class="r">Dif. unid.</th><th class="r">Cambio unid.</th></tr></thead><tbody>`;
+let su=[0,0,0,0];
+pk.forEach(n=>{const a=PA[n]||z,b=PB[n]||z,d=b.u-a.u;su[0]+=a.u;su[1]+=a.t;su[2]+=b.u;su[3]+=b.t;H4+=`<tr><td>${esc(n)}</td><td class="r">${a.u}</td><td class="r">${$$(a.t)}</td><td class="r">${b.u}</td><td class="r">${$$(b.t)}</td><td class="r" style="color:${cl(d)}">${d>0?'+':d<0?'−':''}${Math.abs(d)}</td><td class="r" style="white-space:nowrap">${cg(a.u,b.u)}</td></tr>`});
+const dU=su[2]-su[0];
+H4+=`<tr style="font-weight:700"><td>Total</td><td class="r">${su[0]}</td><td class="r">${$$(su[1])}</td><td class="r">${su[2]}</td><td class="r">${$$(su[3])}</td><td class="r" style="color:${cl(dU)}">${dU>0?'+':dU<0?'−':''}${Math.abs(dU)}</td><td class="r" style="white-space:nowrap">${cg(su[0],su[2])}</td></tr></tbody>`;
+/* lecturas */
+const ins=[],tB=ks.slice().sort((x,y)=>(B.c[y]||z).t-(B.c[x]||z).t)[0],dd=ks.filter(k=>!/^ajustes?$/i.test(k.trim())).map(k=>[k,((B.c[k]||z).t)-((A.c[k]||z).t)]).sort((x,y)=>x[1]-y[1]);
+if(tB)ins.push(`${esc(tB)} es la categoría que más vende en ${esc(nB)}: ${sh((B.c[tB]||z).t,B.T)} del total (en ${esc(nA)}: ${sh((A.c[tB]||z).t,A.T)}).`);
+if(dd.length&&dd[0][1]<0)ins.push(`La que más pierde en total es ${esc(dd[0][0])}: ${sg(dd[0][1])}.`);
+if(dd.length&&dd[dd.length-1][1]>0)ins.push(`La que más gana en total es ${esc(dd[dd.length-1][0])}: ${sg(dd[dd.length-1][1])}.`);
+if(A.part||B.part)ins.push(`Hay un mes en curso (${esc(part)}). Para compararlo con justicia mira la columna “Por día”, que corrige la diferencia de días.`);
+$('#qb').innerHTML=`<div class="card row">${cmpSel(ms)}<span class="sm" style="flex:1;min-width:220px">Compara las ventas de cada categoría entre los dos meses elegidos.</span></div>
+<div class="card"><div class="ttl">Ventas por categoría</div><div class="tw"><table>${H}</table></div><p class="sm" style="margin:8px 0 0">“Total” compara los valores del mes completo. “Por día” compara el promedio diario, útil cuando los meses tienen distinta cantidad de días.</p></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Total vendido por categoría</div><div class="lg2"><span><i style="background:var(--cA)"></i>${esc(nA)}</span><span><i style="background:var(--blue)"></i>${esc(nB)}</span></div></div>${C1}</div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Todos los meses registrados</div><div class="chips">${[['t','Total $'],['u','Unidades']].map(o=>`<span class="chip ${o[0]==mv?'on':''}" onclick="CMP.mv='${o[0]}';vQ()">${o[1]}</span>`).join('')}</div></div><div class="tw"><table style="min-width:${120+MD.length*130}px">${H3}</table></div><p class="sm" style="margin:8px 0 0">Los dos meses que estás comparando están subrayados en azul.${part?' * Mes en curso ('+esc(part)+').':''}</p></div>
+<div class="card"><div class="ttl">Detalle por producto</div><div class="row" style="margin-bottom:8px"><div><label class="f">Categoría</label><select onchange="CMP.k=this.value;vQ()">${ks.map(k=>`<option value="${esc(k)}" ${k==CMP.k?'selected':''}>${esc(k)}</option>`).join('')}</select></div></div><div class="tw"><table>${H4}</table></div></div>
+<div class="card"><div class="ttl">Lo que se ve</div><ul class="ins">${ins.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<p class="sm">Los totales incluyen descuentos e impuestos, igual que en Reportes.</p>`}
+
+/* ---- pestaña: Gastos (egresos de Contabilidad) por categoría ---- */
+function cmpMonthsG(){return [...new Set(S.mov.filter(x=>x.t=='Egreso').map(x=>String(x.f).slice(0,7)))].sort()}
+function cmpDataG(m){const p=m.split('-').map(Number),D=new Date(p[0],p[1],0).getDate(),cur=today().slice(0,7),d=m==cur?Math.min(D,+today().slice(8,10)):D,c={};let T=0,U=0;
+S.mov.forEach(x=>{if(x.t!='Egreso'||String(x.f).slice(0,7)!=m)return;const o=c[x.c]=c[x.c]||{u:0,t:0};o.u++;o.t+=x.v;T+=x.v;U++});
+return{m,D,d,c,T,U,n:U,part:d<D}}
+function cmpDet(m,k){const o={};S.mov.forEach(x=>{if(x.t!='Egreso'||x.c!=k||String(x.f).slice(0,7)!=m)return;const n=(x.d||'').trim()||'(sin descripción)',r=o[n]=o[n]||{u:0,t:0};r.u++;r.t+=x.v});return o}
+function vQg(){const ms=cmpMonthsG();if(cmpGuard(ms,['gastos registrados','Meses con gastos']))return;
+const A=cmpDataG(CMP.a),B=cmpDataG(CMP.b),nA=cmpName(A.m),nB=cmpName(B.m),z={u:0,t:0},
+sg=n=>(n<0?'−':'+')+$$(Math.abs(n)),pc=v=>Math.abs(v)<0.0005?'0,0%':(v<0?'−':'+')+(Math.abs(v)*100).toFixed(1).replace('.',',')+'%',aw=v=>Math.abs(v)<0.0005?'= ':v<0?'▼ ':'▲ ',
+sh=(t,T)=>T>0?(t/T*100).toFixed(1).replace('.',',')+'%':'0%',cl=v=>v>0?'var(--red)':v<0?'var(--grn)':'inherit',
+cg=(x,y)=>{if(x>0){const v=y/x-1;return aw(v)+pc(v)}return y>0?'nuevo':'—'},r1=n=>Math.round(n/100)*100,
+ks=[...new Set([...Object.keys(A.c),...Object.keys(B.c)])].sort((x,y)=>((B.c[y]||z).t+(A.c[y]||z).t)-((B.c[x]||z).t+(A.c[x]||z).t));
+const dT=B.T-A.T,kp=(l,v,d,c)=>`<div style="border-left-color:${c}"><span>${l}</span><b>${v}</b><span>${d}</span></div>`,
+KP=kp('Gastos de '+esc(nA),$$(A.T),A.U+' movimientos','var(--gry)')+kp('Gastos de '+esc(nB),$$(B.T),B.U+' movimientos'+(B.part?' · '+B.d+' de '+B.D+' días':''),'var(--gry)')+kp('Diferencia',sg(dT),A.T>0?aw(dT)+pc(B.T/A.T-1):'',cl(dT))+kp('Gasto promedio por día',$$(r1(B.T/B.d)),aw(A.T>0?(B.T/B.d)/(A.T/A.d)-1:0)+(A.T>0?pc((B.T/B.d)/(A.T/A.d)-1):'')+' · '+esc(nA)+': '+$$(r1(A.T/A.d)),cl(A.T>0?(B.T/B.d)/(A.T/A.d)-1:0));
+let H=`<thead><tr><th rowspan="2">Categoría</th><th colspan="3" class="c">${esc(nA)}</th><th colspan="3" class="c">${esc(nB)}</th><th colspan="3" class="c">Cambio</th></tr><tr><th class="r">Mov.</th><th class="r">Total</th><th class="r">%</th><th class="r">Mov.</th><th class="r">Total</th><th class="r">%</th><th class="r">Diferencia</th><th class="r">Total</th><th class="r">Por día</th></tr></thead><tbody>`;
+ks.forEach(k=>{const a=A.c[k]||z,b=B.c[k]||z,d=b.t-a.t;H+=`<tr><td>${esc(k)}</td><td class="r">${a.u}</td><td class="r">${$$(a.t)}</td><td class="r">${sh(a.t,A.T)}</td><td class="r">${b.u}</td><td class="r">${$$(b.t)}</td><td class="r">${sh(b.t,B.T)}</td><td class="r" style="color:${cl(d)};white-space:nowrap">${sg(d)}</td><td class="r" style="white-space:nowrap">${cg(a.t,b.t)}</td><td class="r" style="white-space:nowrap">${cg(a.t/A.d,b.t/B.d)}</td></tr>`});
+H+=`<tr style="font-weight:700"><td>Total</td><td class="r">${A.U}</td><td class="r">${$$(A.T)}</td><td class="r">100%</td><td class="r">${B.U}</td><td class="r">${$$(B.T)}</td><td class="r">100%</td><td class="r" style="color:${cl(dT)};white-space:nowrap">${sg(dT)}</td><td class="r" style="white-space:nowrap">${cg(A.T,B.T)}</td><td class="r" style="white-space:nowrap">${cg(A.T/A.d,B.T/B.d)}</td></tr></tbody>`;
+const mx=Math.max(1,...ks.map(k=>Math.max((A.c[k]||z).t,(B.c[k]||z).t))),
+bar=(cls,t,mes,u,k)=>`<div style="display:flex;align-items:center;gap:8px"><div class="cb ${cls}" style="width:${Math.max(0,t)/mx*72}%" title="${esc(k)} · ${esc(mes)}: ${$$(t)} (${u} movimientos)"></div><span style="font-size:12px;white-space:nowrap">${$$(t)}</span></div>`,
+C1=ks.map(k=>{const a=A.c[k]||z,b=B.c[k]||z;return`<div class="cr"><div>${esc(k)}</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0">${bar('cbA',a.t,nA,a.u,k)}${bar('cbB',b.t,nB,b.u,k)}</div></div>`}).join('');
+const MD=ms.map(cmpDataG),kk=[...new Set(MD.flatMap(x=>Object.keys(x.c)))].sort((x,y)=>MD.reduce((q,m)=>q+((m.c[y]||z).t-(m.c[x]||z).t),0)),mv=CMP.mv=='u'?'u':'t',fm=v=>mv=='u'?String(v):$$(v);
+let H3=`<thead><tr><th>Categoría</th>${MD.map(m=>`<th class="r" style="white-space:nowrap${m.m==A.m||m.m==B.m?';box-shadow:inset 0 -3px 0 var(--blue)':''}">${esc(cmpName(m.m))}${m.part?' *':''}</th>`).join('')}</tr></thead><tbody>`;
+kk.forEach(k=>{H3+=`<tr><td>${esc(k)}</td>${MD.map(m=>`<td class="r" style="white-space:nowrap">${fm((m.c[k]||z)[mv])}</td>`).join('')}</tr>`});
+H3+=`<tr style="font-weight:700"><td>Total</td>${MD.map(m=>`<td class="r" style="white-space:nowrap">${fm(mv=='u'?m.U:m.T)}</td>`).join('')}</tr></tbody>`;
+const part=MD.filter(m=>m.part).map(m=>cmpName(m.m)+': '+m.d+' de '+m.D+' días').join(' · ');
+if(!ks.includes(CMP.g))CMP.g=ks[0];
+const PA=cmpDet(A.m,CMP.g),PB=cmpDet(B.m,CMP.g),pk=[...new Set([...Object.keys(PA),...Object.keys(PB)])].sort((x,y)=>((PB[y]||z).t+(PA[y]||z).t)-((PB[x]||z).t+(PA[x]||z).t));
+let H4=`<thead><tr><th>Descripción</th><th class="r">Mov. ${esc(nA)}</th><th class="r">Total ${esc(nA)}</th><th class="r">Mov. ${esc(nB)}</th><th class="r">Total ${esc(nB)}</th><th class="r">Diferencia</th></tr></thead><tbody>`;
+let su=[0,0,0,0];
+pk.forEach(n=>{const a=PA[n]||z,b=PB[n]||z,d=b.t-a.t;su[0]+=a.u;su[1]+=a.t;su[2]+=b.u;su[3]+=b.t;H4+=`<tr><td>${esc(n)}</td><td class="r">${a.u}</td><td class="r">${$$(a.t)}</td><td class="r">${b.u}</td><td class="r">${$$(b.t)}</td><td class="r" style="color:${cl(d)};white-space:nowrap">${sg(d)}</td></tr>`});
+H4+=`<tr style="font-weight:700"><td>Total</td><td class="r">${su[0]}</td><td class="r">${$$(su[1])}</td><td class="r">${su[2]}</td><td class="r">${$$(su[3])}</td><td class="r" style="color:${cl(su[3]-su[1])};white-space:nowrap">${sg(su[3]-su[1])}</td></tr></tbody>`;
+const ins=[],tB=ks.slice().sort((x,y)=>(B.c[y]||z).t-(B.c[x]||z).t)[0],dd=ks.map(k=>[k,((B.c[k]||z).t)-((A.c[k]||z).t)]).sort((x,y)=>x[1]-y[1]);
+if(tB)ins.push(`${esc(tB)} es el mayor gasto de ${esc(nB)}: ${sh((B.c[tB]||z).t,B.T)} del total (en ${esc(nA)}: ${sh((A.c[tB]||z).t,A.T)}).`);
+if(dd.length&&dd[dd.length-1][1]>0)ins.push(`El gasto que más sube es ${esc(dd[dd.length-1][0])}: ${sg(dd[dd.length-1][1])}.`);
+if(dd.length&&dd[0][1]<0)ins.push(`El gasto que más baja es ${esc(dd[0][0])}: ${sg(dd[0][1])}.`);
+const nw=ks.filter(k=>!(A.c[k]||z).t&&(B.c[k]||z).t>0),gn=ks.filter(k=>(A.c[k]||z).t>0&&!(B.c[k]||z).t);
+if(nw.length)ins.push(`Gastos nuevos en ${esc(nB)} (no estaban en ${esc(nA)}): ${nw.map(esc).join(', ')}.`);
+if(gn.length)ins.push(`Gastos que estaban en ${esc(nA)} y no aparecen en ${esc(nB)}: ${gn.map(esc).join(', ')}.`);
+if(A.part||B.part)ins.push(`Hay un mes en curso (${esc(part)}). Para compararlo con justicia mira la columna “Por día”.`);
+$('#qb').innerHTML=`<div class="card row">${cmpSel(ms)}<span class="sm" style="flex:1;min-width:220px">Compara los gastos (egresos de Contabilidad) de cada categoría entre los dos meses elegidos.</span></div>
+<div class="kp">${KP}</div>
+<div class="card"><div class="ttl">Gastos por categoría</div><div class="tw"><table>${H}</table></div><p class="sm" style="margin:8px 0 0">Si un gasto sube se marca en rojo y si baja en verde. “Mov.” es la cantidad de movimientos registrados. “Por día” compara el promedio diario.</p></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Total gastado por categoría</div><div class="lg2"><span><i style="background:var(--cA)"></i>${esc(nA)}</span><span><i style="background:var(--blue)"></i>${esc(nB)}</span></div></div>${C1}</div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Todos los meses registrados</div><div class="chips">${[['t','Total $'],['u','Movimientos']].map(o=>`<span class="chip ${o[0]==mv?'on':''}" onclick="CMP.mv='${o[0]}';vQ()">${o[1]}</span>`).join('')}</div></div><div class="tw"><table style="min-width:${120+MD.length*130}px">${H3}</table></div><p class="sm" style="margin:8px 0 0">Los dos meses que estás comparando están subrayados en azul.${part?' * Mes en curso ('+esc(part)+').':''}</p></div>
+<div class="card"><div class="ttl">Detalle de una categoría</div><div class="row" style="margin-bottom:8px"><div><label class="f">Categoría</label><select onchange="CMP.g=this.value;vQ()">${ks.map(k=>`<option value="${esc(k)}" ${k==CMP.g?'selected':''}>${esc(k)}</option>`).join('')}</select></div></div><div class="tw"><table>${H4}</table></div><p class="sm" style="margin:8px 0 0">Agrupa los movimientos por la descripción que escribiste en Contabilidad.</p></div>
+<div class="card"><div class="ttl">Lo que se ve</div><ul class="ins">${ins.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
+
+/* ---- pestaña: Por día (comparar dos fechas + días de la semana) ---- */
+function cmpAdd(f,n){const q=f.split('-'),d=new Date(+q[0],+q[1]-1,+q[2]+n);return d.toLocaleDateString('en-CA')}
+function cmpDL(f){const q=f.split('-'),t=new Date(+q[0],+q[1]-1,+q[2]).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}
+function cmpDS(f){const q=f.split('-'),t=new Date(+q[0],+q[1]-1,+q[2]).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'}).replace('.','');return t.charAt(0).toUpperCase()+t.slice(1)}
+function cmpHour(h){const m=/(\d{1,2}):(\d{2})\s*([ap])?/i.exec(String(h||''));if(!m)return -1;let x=+m[1];const w=(m[3]||'').toLowerCase();if(w=='p'&&x<12)x+=12;if(w=='a'&&x==12)x=0;return x}
+function cmpHL(h){return h<0?'Sin hora':(h%12||12)+' '+(h<12?'a. m.':'p. m.')}
+function cmpPc(v){return Math.abs(v)<0.0005?'0,0%':(v<0?'−':'+')+(Math.abs(v)*100).toFixed(1).replace('.',',')+'%'}
+function cmpAw(v){return Math.abs(v)<0.0005?'= ':v<0?'▼ ':'▲ '}
+function cmpSg(n){return (n<0?'−':'+')+$$(Math.abs(n))}
+function cmpCg(x,y){if(x>0){const v=y/x-1;return cmpAw(v)+cmpPc(v)}return y>0?'nuevo':'—'}
+function cmpDay(f){const o={f,T:0,n:0,U:0,c:{},p:{},h:{},pay:{}};
+S.sales.forEach(s=>{if(s.f!=f)return;o.n++;o.T+=s.to;const hr=cmpHour(s.h),k=s.fp||'—',py=o.pay[k]=o.pay[k]||{u:0,t:0},fa=s.su?s.to/s.su:1;o.h[hr]=(o.h[hr]||0)+s.to;py.u++;py.t+=s.to;
+(s.it||[]).forEach(i=>{const v=i.pr*i.q*fa,c=o.c[i.c]=o.c[i.c]||{u:0,t:0},pp=o.p[i.n]=o.p[i.n]||{u:0,t:0,c:i.c};o.U+=i.q;c.u+=i.q;c.t+=v;pp.u+=i.q;pp.t+=v})});
+o.E=S.mov.filter(x=>x.t=='Egreso'&&x.f==f).reduce((a,x)=>a+x.v,0);return o}
+function cmpQuick(n){CMP.db=today();CMP.da=cmpAdd(today(),-n);vQ()}
+function cmpTbl(h0,uL,MA,MB,nA,nB,lab){const z={u:0,t:0},ks=[...new Set([...Object.keys(MA),...Object.keys(MB)])].sort((x,y)=>((MB[y]||z).t+(MA[y]||z).t)-((MB[x]||z).t+(MA[x]||z).t));
+if(!ks.length)return'<p class="sm">Sin ventas en estas dos fechas.</p>';
+const cl=v=>v<0?'var(--red)':v>0?'var(--grn)':'inherit';
+let H=`<thead><tr><th rowspan="2">${h0}</th><th colspan="2" class="c">${esc(nA)}</th><th colspan="2" class="c">${esc(nB)}</th><th colspan="2" class="c">Cambio</th></tr><tr><th class="r">${uL}</th><th class="r">Total</th><th class="r">${uL}</th><th class="r">Total</th><th class="r">Diferencia</th><th class="r">%</th></tr></thead><tbody>`,t=[0,0,0,0];
+ks.forEach(k=>{const a=MA[k]||z,b=MB[k]||z,d=b.t-a.t;t[0]+=a.u;t[1]+=a.t;t[2]+=b.u;t[3]+=b.t;H+=`<tr><td>${lab?lab(k,MA[k]||MB[k]):esc(k)}</td><td class="r">${a.u}</td><td class="r">${$$(a.t)}</td><td class="r">${b.u}</td><td class="r">${$$(b.t)}</td><td class="r" style="color:${cl(d)};white-space:nowrap">${cmpSg(d)}</td><td class="r" style="white-space:nowrap">${cmpCg(a.t,b.t)}</td></tr>`});
+const d=t[3]-t[1];
+H+=`<tr style="font-weight:700"><td>Total</td><td class="r">${t[0]}</td><td class="r">${$$(t[1])}</td><td class="r">${t[2]}</td><td class="r">${$$(t[3])}</td><td class="r" style="color:${cl(d)};white-space:nowrap">${cmpSg(d)}</td><td class="r" style="white-space:nowrap">${cmpCg(t[1],t[3])}</td></tr></tbody>`;
+return`<div class="tw"><table>${H}</table></div>`}
+function vQd(){
+if(!CMP.db||!CMP.da){const fs=[...new Set(S.sales.map(x=>x.f))].sort(),last=fs[fs.length-1]||today();CMP.db=last;CMP.da=cmpAdd(last,-7)}
+const inp=(l,k)=>`<div><label class="f">${l}</label><input type="date" value="${CMP[k]}" onchange="if(this.value){CMP.${k}=this.value;vQ()}"></div>`,
+top=`<div class="card row">${inp('Día base','da')}${inp('Comparar con','db')}<div class="chips"><span class="chip" onclick="cmpQuick(1)">Hoy vs ayer</span><span class="chip" onclick="cmpQuick(7)">Hoy vs semana pasada</span></div></div>`;
+if(CMP.da==CMP.db){$('#qb').innerHTML=top+`<div class="card"><p>Elige dos días distintos para compararlos.</p></div>`+vQdW();return}
+const A=cmpDay(CMP.da),B=cmpDay(CMP.db),nA=cmpDS(A.f),nB=cmpDS(B.f),r1=n=>Math.round(n/100)*100,z={u:0,t:0},
+cl=v=>v<0?'var(--red)':v>0?'var(--grn)':'inherit',clg=v=>v>0?'var(--red)':v<0?'var(--grn)':'inherit',
+kp=(l,a,b,f,c)=>`<div style="border-left-color:${c}"><span>${l}</span><b>${f(b)}</b><span>${a>0?cmpAw(b/a-1)+cmpPc(b/a-1):b>0?'nuevo':'—'} · ${esc(nA)}: ${f(a)}</span></div>`,
+tk=o=>o.n?o.T/o.n:0,ch=(a,b)=>a>0?b/a-1:b>0?1:0,
+KP=kp('Total vendido',A.T,B.T,v=>$$(r1(v)),cl(ch(A.T,B.T)))+kp('Número de ventas',A.n,B.n,v=>String(v),cl(ch(A.n,B.n)))+kp('Ticket promedio',tk(A),tk(B),v=>$$(r1(v)),cl(ch(tk(A),tk(B))))+kp('Unidades vendidas',A.U,B.U,v=>String(v),cl(ch(A.U,B.U)))+kp('Gastos del día',A.E,B.E,v=>$$(r1(v)),clg(ch(A.E,B.E)));
+const warn=[A,B].filter(o=>!o.n).map(o=>`<li>No hay ventas registradas el ${esc(cmpDL(o.f))}.</li>`).join('');
+/* ventas por hora */
+const hs=[...new Set([...Object.keys(A.h),...Object.keys(B.h)].map(Number))].sort((a,b)=>a-b),mx=Math.max(1,...hs.map(h=>Math.max(A.h[h]||0,B.h[h]||0))),
+bar=(cls,v,mes,h)=>`<div style="display:flex;align-items:center;gap:8px"><div class="cb ${cls}" style="width:${v/mx*72}%" title="${esc(cmpHL(h))} · ${esc(mes)}: ${$$(v)}"></div><span style="font-size:12px;white-space:nowrap">${$$(r1(v))}</span></div>`,
+CH=hs.length?hs.map(h=>`<div class="cr"><div>${cmpHL(h)}</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0">${bar('cbA',A.h[h]||0,nA,h)}${bar('cbB',B.h[h]||0,nB,h)}</div></div>`).join(''):'<p class="sm">Sin ventas con hora registrada.</p>';
+const peak=o=>{const e=Object.entries(o.h).filter(x=>x[0]>=0).sort((x,y)=>y[1]-x[1])[0];return e?+e[0]:null};
+const ins=[];
+if(A.n||B.n){const d=B.T-A.T;ins.push(`${esc(cmpDL(B.f))} vendió ${$$(Math.abs(r1(d)))} ${d<0?'menos':'más'} que ${esc(cmpDL(A.f))}${A.T>0?' ('+cmpPc(B.T/A.T-1)+')':''}.`);
+const pa=peak(A),pb=peak(B);if(pa!==null&&pb!==null)ins.push(`La hora de mayor venta fue ${cmpHL(pa)} el ${esc(nA)} y ${cmpHL(pb)} el ${esc(nB)}.`);
+const dp=Object.keys({...A.p,...B.p}).map(k=>[k,((B.p[k]||z).t)-((A.p[k]||z).t)]).sort((x,y)=>x[1]-y[1]);
+if(dp.length&&dp[0][1]<0)ins.push(`El producto que más pierde: ${esc(dp[0][0])} (${cmpSg(r1(dp[0][1]))}).`);
+if(dp.length&&dp[dp.length-1][1]>0)ins.push(`El producto que más gana: ${esc(dp[dp.length-1][0])} (${cmpSg(r1(dp[dp.length-1][1]))}).`)}
+$('#qb').innerHTML=top+`<div class="card"><div class="row" style="justify-content:space-between"><div><b>${esc(cmpDL(A.f))}</b> <span class="sm">contra</span> <b>${esc(cmpDL(B.f))}</b></div></div>${warn?`<ul class="ins" style="color:var(--red)">${warn}</ul>`:''}</div>
+<div class="kp">${KP}</div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Ventas por hora</div><div class="lg2"><span><i style="background:var(--cA)"></i>${esc(nA)}</span><span><i style="background:var(--blue)"></i>${esc(nB)}</span></div></div>${CH}</div>
+<div class="card"><div class="ttl">Por categoría</div>${cmpTbl('Categoría','Unid.',A.c,B.c,nA,nB)}</div>
+<div class="card"><div class="ttl">Por producto</div>${cmpTbl('Producto','Unid.',A.p,B.p,nA,nB,(k,o)=>esc(k)+' <span class="sm">'+esc(o.c||'')+'</span>')}</div>
+<div class="card"><div class="ttl">Forma de pago</div>${cmpTbl('Forma de pago','Ventas',A.pay,B.pay,nA,nB)}</div>
+${ins.length?`<div class="card"><div class="ttl">Lo que se ve</div><ul class="ins">${ins.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}`+vQdW()}
+/* promedio por dia de la semana entre dos meses (solo cuenta dias con ventas, igual que Reportes) */
+function cmpWk(m){const dm={};S.sales.forEach(s=>{if(String(s.f).slice(0,7)==m)dm[s.f]=(dm[s.f]||0)+s.to});const sm=Array(7).fill(0),ct=Array(7).fill(0);
+Object.keys(dm).forEach(f=>{const q=f.split('-'),k=(new Date(+q[0],+q[1]-1,+q[2]).getDay()+6)%7;sm[k]+=dm[f];ct[k]++});return{sm,ct,avg:sm.map((v,i)=>ct[i]?v/ct[i]:0)}}
+function vQdW(){const ms=cmpMonths();
+if(ms.length<2)return`<div class="card"><div class="ttl">Por día de la semana</div><p class="sm">Necesitas ventas en al menos 2 meses distintos para comparar los días de la semana.</p></div>`;
+if(!ms.includes(CMP.a)||!ms.includes(CMP.b)){CMP.a=ms[ms.length-2];CMP.b=ms[ms.length-1]}
+const head=`<div class="card row">${cmpSel(ms)}<span class="sm" style="flex:1;min-width:220px">Promedio de venta de cada día de la semana en los dos meses elegidos.</span></div>`;
+if(CMP.a==CMP.b)return head+`<div class="card"><p>Elige dos meses distintos.</p></div>`;
+const A=cmpWk(CMP.a),B=cmpWk(CMP.b),nA=cmpName(CMP.a),nB=cmpName(CMP.b),DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],r1=n=>Math.round(n/100)*100,
+mx=Math.max(1,...A.avg,...B.avg),cl=v=>v<0?'var(--red)':v>0?'var(--grn)':'inherit';
+let H=`<thead><tr><th>Día</th><th class="r">${esc(nA)}</th><th class="r">${esc(nB)}</th><th class="r">Cambio</th></tr></thead><tbody>`;
+const bar=(cls,v)=>`<div style="display:flex;align-items:center;gap:8px"><div class="cb ${cls}" style="width:${v/mx*72}%"></div><span style="font-size:12px;white-space:nowrap">${$$(r1(v))}</span></div>`;
+const BR=DN.map((n,i)=>`<div class="cr"><div>${n}</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0">${bar('cbA',A.avg[i])}${bar('cbB',B.avg[i])}</div></div>`).join('');
+DN.forEach((n,i)=>{H+=`<tr><td>${n}</td><td class="r">${$$(r1(A.avg[i]))} <span class="sm">(${A.ct[i]} días)</span></td><td class="r">${$$(r1(B.avg[i]))} <span class="sm">(${B.ct[i]} días)</span></td><td class="r" style="white-space:nowrap;color:${cl(B.avg[i]-A.avg[i])}">${cmpCg(A.avg[i],B.avg[i])}</td></tr>`});
+H+='</tbody>';
+const bi=B.avg.indexOf(Math.max(...B.avg)),ai=A.avg.indexOf(Math.max(...A.avg));
+return head+`<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Venta promedio por día de la semana</div><div class="lg2"><span><i style="background:var(--cA)"></i>${esc(nA)}</span><span><i style="background:var(--blue)"></i>${esc(nB)}</span></div></div>${BR}</div>
+<div class="card"><div class="tw"><table>${H}</table></div><p class="sm" style="margin:8px 0 0">El promedio cuenta solo los días con ventas. El mejor día en ${esc(nA)} fue ${DN[ai].toLowerCase()} y en ${esc(nB)} fue ${DN[bi].toLowerCase()}.</p></div>`}
+
+/* ---- pestaña: Semanas de cada mes + fines de semana (sábado y domingo) ---- */
+function cmpDM(m){const dm={};S.sales.forEach(s=>{if(String(s.f).slice(0,7)==m)dm[s.f]=(dm[s.f]||0)+s.to});return dm}
+function cmpWeeks(m){const p=m.split('-').map(Number),D=new Date(p[0],p[1],0).getDate(),off=(new Date(p[0],p[1]-1,1).getDay()+6)%7,nw=Math.ceil((D+off)/7),dm=cmpDM(m),
+ms=new Date(p[0],p[1]-1,1).toLocaleDateString('es-CO',{month:'short'}).replace('.',''),W=[];
+for(let w=0;w<nw;w++){const s0=1-off+7*w,a=Math.max(1,s0),b=Math.min(D,s0+6),days=Array.from({length:7});let T=0,n=0;
+for(let d=a;d<=b;d++){const v=dm[m+'-'+String(d).padStart(2,'0')]||0;days[d-s0]=v;if(v>0){T+=v;n++}}
+W.push({a,b,T,n,days,avg:n?T/n:0,lab:(a==b?a:a+'–'+b)+' '+ms})}
+return W}
+function cmpGrid(m){const W=cmpWeeks(m),DN=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],tot=Array(7).fill(0),cnt=Array(7).fill(0);
+let H=`<thead><tr><th>Semana</th>${DN.map(d=>`<th class="r">${d}</th>`).join('')}<th class="r">Total semana</th></tr></thead><tbody>`;
+W.forEach(w=>{H+=`<tr><td style="white-space:nowrap">${w.lab}</td>${w.days.map((v,i)=>{if(v===undefined)return'<td class="r sm">·</td>';if(v>0){tot[i]+=v;cnt[i]++;return`<td class="r" style="white-space:nowrap">${$$(v)}</td>`}return'<td class="r sm">–</td>'}).join('')}<td class="r" style="white-space:nowrap;font-weight:700">${$$(w.T)}</td></tr>`});
+const gT=tot.reduce((a,b)=>a+b,0),gN=cnt.reduce((a,b)=>a+b,0);
+H+=`<tr style="font-weight:700"><td>Total por día</td>${tot.map(v=>`<td class="r" style="white-space:nowrap">${$$(v)}</td>`).join('')}<td class="r" style="white-space:nowrap">${$$(gT)}</td></tr>`;
+H+=`<tr><td>Días con ventas</td>${cnt.map(v=>`<td class="r">${v}</td>`).join('')}<td class="r">${gN}</td></tr>`;
+H+=`<tr style="font-weight:700;color:var(--grn)"><td>Promedio por día</td>${tot.map((v,i)=>`<td class="r" style="white-space:nowrap">${$$(cnt[i]?Math.round(v/cnt[i]):0)}</td>`).join('')}<td class="r" style="white-space:nowrap">${$$(gN?Math.round(gT/gN):0)}</td></tr></tbody>`;
+return`<div class="tw"><table style="min-width:760px">${H}</table></div>`}
+function cmpWe(m){const dm=cmpDM(m);let sa=0,su=0,ns=0,nu=0,T=0;
+Object.keys(dm).forEach(f=>{const q=f.split('-'),k=new Date(+q[0],+q[1]-1,+q[2]).getDay();T+=dm[f];if(k==6){sa+=dm[f];ns++}else if(k==0){su+=dm[f];nu++}});
+return{sa,su,ns,nu,T,we:sa+su,wd:T-sa-su,part:cmpData(m).part}}
+function vQw(){const ms=cmpMonths();if(cmpGuard(ms))return;
+const nA=cmpName(CMP.a),nB=cmpName(CMP.b),WA=cmpWeeks(CMP.a),WB=cmpWeeks(CMP.b),EA=cmpWe(CMP.a),EB=cmpWe(CMP.b),r1=n=>Math.round(n/100)*100,
+cl=v=>v<0?'var(--red)':v>0?'var(--grn)':'inherit',pa=cmpData(CMP.a),pb=cmpData(CMP.b),
+kp=(l,a,b,c)=>`<div style="border-left-color:${c}"><span>${l}</span><b>${$$(r1(b))}</b><span>${a>0?cmpAw(b/a-1)+cmpPc(b/a-1):b>0?'nuevo':'—'} · ${esc(nA)}: ${$$(r1(a))}</span></div>`,
+ch=(a,b)=>a>0?b/a-1:b>0?1:0,
+avgWe=e=>(e.ns+e.nu)?e.we/(e.ns+e.nu):0,shr=e=>e.T>0?e.we/e.T:0,
+KP=kp('Sábados + domingos',EA.we,EB.we,cl(ch(EA.we,EB.we)))+kp('Promedio por día de fin de semana',avgWe(EA),avgWe(EB),cl(ch(avgWe(EA),avgWe(EB))))+kp('Lunes a viernes',EA.wd,EB.wd,cl(ch(EA.wd,EB.wd)))
++`<div style="border-left-color:var(--gry)"><span>Peso del fin de semana en el mes</span><b>${(shr(EB)*100).toFixed(1).replace('.',',')}%</b><span>${esc(nA)}: ${(shr(EA)*100).toFixed(1).replace('.',',')}%</span></div>`;
+/* semana a semana */
+const nw=Math.max(WA.length,WB.length),cell=w=>w?(w.n?`${$$(w.T)}<br><span class="sm">${w.lab} · ${w.n} ${w.n==1?'día':'días'}</span>`:`<span class="sm">${w.lab}<br>sin ventas</span>`):'<span class="sm">—</span>',
+cav=w=>w&&w.n?$$(r1(w.avg)):'—';
+let H=`<thead><tr><th rowspan="2">Semana</th><th colspan="2" class="c">${esc(nA)}</th><th colspan="2" class="c">${esc(nB)}</th><th rowspan="2" class="r">Cambio<br><span class="sm" style="font-weight:400">promedio por día</span></th></tr><tr><th class="r">Total</th><th class="r">Prom. por día</th><th class="r">Total</th><th class="r">Prom. por día</th></tr></thead><tbody>`;
+for(let i=0;i<nw;i++){const a=WA[i],b=WB[i],v=a&&b&&a.n&&b.n?b.avg/a.avg-1:null;H+=`<tr><td style="white-space:nowrap">Semana ${i+1}</td><td class="r" style="white-space:nowrap">${cell(a)}</td><td class="r">${cav(a)}</td><td class="r" style="white-space:nowrap">${cell(b)}</td><td class="r">${cav(b)}</td><td class="r" style="white-space:nowrap;color:${v===null?'inherit':cl(v)}">${v===null?'—':cmpAw(v)+cmpPc(v)}</td></tr>`}
+const sT=a=>a.reduce((x,w)=>x+w.T,0);
+H+=`<tr style="font-weight:700"><td>Total del mes</td><td class="r">${$$(sT(WA))}</td><td></td><td class="r">${$$(sT(WB))}</td><td></td><td class="r" style="white-space:nowrap">${cmpCg(sT(WA),sT(WB))}</td></tr></tbody>`;
+/* barras: promedio por dia de cada semana */
+const mx=Math.max(1,...WA.map(w=>w.avg),...WB.map(w=>w.avg)),
+bar=(cls,w,mes)=>w&&w.n?`<div style="display:flex;align-items:center;gap:8px"><div class="cb ${cls}" style="width:${w.avg/mx*72}%" title="${esc(mes)} · ${esc(w.lab)}: ${$$(w.T)} en ${w.n} días"></div><span style="font-size:12px;white-space:nowrap">${$$(r1(w.avg))}</span></div>`:`<div class="sm">${w?'sin ventas':'—'}</div>`,
+BR=Array.from({length:nw},(_,i)=>`<div class="cr"><div>Semana ${i+1}</div><div style="display:flex;flex-direction:column;gap:4px;min-width:0">${bar('cbA',WA[i],nA)}${bar('cbB',WB[i],nB)}</div></div>`).join('');
+/* sabados y domingos por mes */
+const ME=ms.map(m=>[m,cmpWe(m)]),z={sa:0,su:0,ns:0,nu:0,T:0,we:0,wd:0};
+let H3=`<thead><tr><th>Mes</th><th class="r">Sábados</th><th class="r">Domingos</th><th class="r">Sáb + Dom</th><th class="r">% de las ventas</th><th class="r">Prom. por día de fin de semana</th><th class="r">Lunes a viernes</th></tr></thead><tbody>`;
+const tt={sa:0,su:0,ns:0,nu:0,T:0,we:0,wd:0};
+ME.slice().reverse().forEach(([m,e])=>{Object.keys(tt).forEach(k=>tt[k]+=e[k]);H3+=`<tr><td style="white-space:nowrap${m==CMP.a||m==CMP.b?';box-shadow:inset 3px 0 0 var(--blue);padding-left:8px':''}">${esc(cmpName(m))}${e.part?' *':''}</td><td class="r" style="white-space:nowrap">${$$(e.sa)}<br><span class="sm">${e.ns} ${e.ns==1?'día':'días'}</span></td><td class="r" style="white-space:nowrap">${$$(e.su)}<br><span class="sm">${e.nu} ${e.nu==1?'día':'días'}</span></td><td class="r" style="white-space:nowrap;font-weight:700">${$$(e.we)}</td><td class="r">${(shr(e)*100).toFixed(1).replace('.',',')}%</td><td class="r" style="white-space:nowrap">${$$(r1(avgWe(e)))}</td><td class="r" style="white-space:nowrap">${$$(e.wd)}</td></tr>`});
+H3+=`<tr style="font-weight:700"><td>Total</td><td class="r">${$$(tt.sa)}</td><td class="r">${$$(tt.su)}</td><td class="r">${$$(tt.we)}</td><td class="r">${tt.T>0?(tt.we/tt.T*100).toFixed(1).replace('.',','):'0'}%</td><td class="r">${$$(r1((tt.ns+tt.nu)?tt.we/(tt.ns+tt.nu):0))}</td><td class="r">${$$(tt.wd)}</td></tr></tbody>`;
+const part=ms.map(m=>cmpData(m)).filter(x=>x.part).map(x=>cmpName(x.m)+': '+x.d+' de '+x.D+' días').join(' · ');
+/* lecturas */
+const best=W=>{let bi=-1;W.forEach((w,i)=>{if(w.n>=3&&(bi<0||w.avg>W[bi].avg))bi=i});return bi},ba=best(WA),bb=best(WB),ins=[];
+if(ba>=0&&bb>=0)ins.push(`La mejor semana (por promedio diario, con 3 días o más con ventas) fue la semana ${ba+1} en ${esc(nA)} (${$$(r1(WA[ba].avg))} por día) y la semana ${bb+1} en ${esc(nB)} (${$$(r1(WB[bb].avg))} por día).`);
+if(EA.we>0||EB.we>0)ins.push(`Sábados y domingos suman ${$$(EB.we)} en ${esc(nB)} contra ${$$(EA.we)} en ${esc(nA)}${EA.we>0?' ('+cmpPc(EB.we/EA.we-1)+')':''}. Son el ${(shr(EB)*100).toFixed(0)}% de lo vendido en ${esc(nB)} y el ${(shr(EA)*100).toFixed(0)}% en ${esc(nA)}.`);
+if(EA.ns+EA.nu!=EB.ns+EB.nu)ins.push(`Los meses no tienen la misma cantidad de sábados y domingos con ventas (${EA.ns+EA.nu} en ${esc(nA)} y ${EB.ns+EB.nu} en ${esc(nB)}); por eso conviene mirar también el promedio por día.`);
+if(pa.part||pb.part)ins.push(`Hay un mes en curso (${esc(part)}): sus semanas incompletas se comparan por promedio diario.`);
+$('#qb').innerHTML=`<div class="card row">${cmpSel(ms)}<span class="sm" style="flex:1;min-width:220px">Semanas de lunes a domingo. Cada semana cuenta solo los días que caen dentro del mes.</span></div>
+<div class="kp">${KP}</div>
+<div class="card"><div class="ttl" style="margin-bottom:2px">Semana contra semana</div><p class="sm" style="margin:2px 0 8px">Se compara la semana 1 de cada mes, la 2, y así. Como las semanas de borde pueden ser incompletas, el cambio se calcula con el promedio por día.</p><div class="tw"><table style="min-width:560px">${H}</table></div></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ttl" style="margin-bottom:8px">Promedio por día de cada semana</div><div class="lg2"><span><i style="background:var(--cA)"></i>${esc(nA)}</span><span><i style="background:var(--blue)"></i>${esc(nB)}</span></div></div>${BR}</div>
+<div class="card"><div class="ttl">Ventas por día de la semana (lunes a domingo) · ${esc(nA)}</div>${cmpGrid(CMP.a)}<p class="sm" style="margin:8px 0 0">· = día fuera del mes. – = sin ventas. El promedio se calcula sobre los días con ventas.</p></div>
+<div class="card"><div class="ttl">Ventas por día de la semana (lunes a domingo) · ${esc(nB)}</div>${cmpGrid(CMP.b)}</div>
+<div class="card"><div class="ttl" style="margin-bottom:2px">Sábados y domingos por mes</div><p class="sm" style="margin:2px 0 8px">Suma de lo vendido en los sábados y en los domingos de cada mes registrado. Los dos meses que comparas tienen una marca azul a la izquierda.</p><div class="tw"><table style="min-width:720px">${H3}</table></div>${part?`<p class="sm" style="margin:8px 0 0">* Mes en curso (${esc(part)}).</p>`:''}</div>
+${ins.length?`<div class="card"><div class="ttl">Lo que se ve</div><ul class="ins">${ins.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}`}
 /* ---------- CONTABILIDAD ---------- */
 const EGR=['Charcutería','Distripollo','La peña','Arriendo','Servicios - Gas','Servicios - Luz','Servicios - Agua','Diezmo','Publicidad','Otros egresos','Salud','Gasolina','Arreglo Carro','Nequi','Compras negocio','Panes negocio','Ahorro 50','Ahorro','Trabajadores','Familia-Salidas-detalle'],ING=['Cobro de crédito','Otros ingresos','Aporte del dueño'];let M={};
 function vM(){if(!M.a){M.a=today().slice(0,8)+'01';M.b=today()}
@@ -221,7 +516,7 @@ $('#app').innerHTML=`<div class="card"><div class="ttl">➕ Registrar movimiento
 <div><label class="f">Tipo</label><select id="mt" onchange="mcat()"><option>Egreso</option><option>Ingreso</option></select></div>
 <div><label class="f">Categoría</label><select id="mc"></select></div>
 <div style="flex:1;min-width:160px"><label class="f">Descripción</label><input id="md" style="width:100%" placeholder="Ej: Compra de pollo y carne"></div>
-<div><label class="f">Valor</label><div style="position:relative;width:160px"><span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--mut)">$</span><input id="mv" type="text" inputmode="numeric" autocomplete="off" placeholder="0" style="width:100%;padding-left:22px;text-align:right" oninput="fmV(this)"></div></div>
+<div><label class="f">Valor</label><div style="position:relative;width:160px"><span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--mut)">$</span><input id="mv" type="text" inputmode="numeric" autocomplete="off" placeholder="0" style="width:100%;padding-left:22px;text-align:right" oninput="fmV(this)" onkeydown="if(event.key=='Enter'){event.preventDefault();event.stopPropagation();$(\'#dlg\').style.display==\'flex\'?okD():addM()}"></div></div>
 <div><label class="f">Medio de pago</label><select id="mp">${PAY.map(p=>`<option>${p}</option>`).join('')}</select></div>
 <button class="btn g" style="margin-top:16px" onclick="addM()">Registrar</button></div></div>
 <div id="ml"></div>`;mcat();rM()}
@@ -253,9 +548,13 @@ by=t=>{const m={},n={};L.filter(x=>x.t==t).forEach(x=>{m[x.c]=(m[x.c]||0)+x.v;n[
 bt=(t,rows,T,cnt)=>{if(cnt)CATL=rows.map(r=>r[0]);const mx=Math.max(1,...rows.map(r=>r[1]));return`<div class="card"><div class="ttl">${t}${cnt?' <span class="sm" style="font-weight:400">· toca una categoría para ver el detalle</span>':''}</div><table><tbody>${rows.map((r,i)=>`<tr${cnt?` class="hv" style="cursor:pointer" title="Ver los movimientos de esta categoría" onclick="catDet(${i})"`:''}><td>${esc(r[0])}${cnt?` <span class="sm" style="margin-left:6px;white-space:nowrap">(${r[2]} mov.)</span>`:''}</td><td class="r">${$$(r[1])}</td><td class="r">${T?Math.round(r[1]/T*100):0}%</td><td style="width:30%"><div class="pb" style="width:${r[1]/mx*100}%"></div></td></tr>`).join('')||'<tr><td class="sm">Sin movimientos en el período</td></tr>'}</tbody></table></div>`};
 $('#ml').innerHTML=`<div class="kp"><div style="border-left-color:var(--grn)"><span>Ingresos</span><b>${$$(I)}</b></div><div><span>Egresos</span><b>${$$(E)}</b></div><div style="border-left-color:${B<0?'var(--red)':'var(--blue)'}"><span>Utilidad / balance</span><b style="color:${B<0?'var(--red)':'var(--grn)'}">${$$(B)}</b></div><div style="border-left-color:var(--gry)"><span>Por cobrar (créditos)</span><b>${$$(Math.max(0,cr))}</b></div><div style="border-left-color:var(--grn)"><span>Ganancia (${GP()}% de ventas)</span><b style="color:var(--grn)">${$$(GA)}</b></div></div>
 <div class="g2"><div>${bt('Ingresos por origen',by('Ingreso'),I)}${calcHTML(UT=B)}</div>${bt('Egresos por categoría',by('Egreso'),E,1)}</div>
-<div class="card row" style="justify-content:space-between"><div class="row" style="gap:10px"><label class="f" style="margin:0">Filtrar por tipo:</label><select onchange="M.t=this.value;rM()">${['Todos','Ingreso','Egreso'].map(o=>`<option ${o==M.t?'selected':''}>${o}</option>`).join('')}</select><label class="f" style="margin:0">Desde</label><input type="date" value="${M.a}" onchange="M.a=this.value||M.a;if(M.a>M.b)M.b=M.a;rM()"><label class="f" style="margin:0">Hasta</label><input type="date" value="${M.b}" onchange="M.b=this.value||M.b;if(M.b<M.a)M.a=M.b;rM()"><span class="chips">${[['hoy','Hoy'],['sem','Semana'],['mes','Mes'],['todo','Todo']].map(r=>`<span class="chip" onclick="setR('${r[0]}')">${r[1]}</span>`).join('')}</span><button class="btn k" onclick="cpM()">📋 Copiar CSV</button></div><div style="text-align:right">${M.t=='Todos'?`<span class="sm">Ingresos</span> <b style="color:var(--grn)">${$$(I)}</b> &nbsp; <span class="sm">Egresos</span> <b style="color:var(--red)">${$$(E)}</b>`:`<span class="sm">Total ${M.t=='Ingreso'?'ingresos':'egresos'} (${LF.length} mov.)</span> <b style="font-size:22px;color:var(--${M.t=='Ingreso'?'grn':'red'})">${$$(SF)}</b>`}</div></div>
+<div class="card row" style="justify-content:space-between"><div class="row" style="gap:10px"><label class="f" style="margin:0">Filtrar por tipo:</label><select onchange="M.t=this.value;rM()">${['Todos','Ingreso','Egreso'].map(o=>`<option ${o==M.t?'selected':''}>${o}</option>`).join('')}</select><label class="f" style="margin:0">Mes</label>${mMesSel()}<label class="f" style="margin:0">Desde</label><input type="date" value="${M.a}" onchange="M.a=this.value||M.a;if(M.a>M.b)M.b=M.a;rM()"><label class="f" style="margin:0">Hasta</label><input type="date" value="${M.b}" onchange="M.b=this.value||M.b;if(M.b<M.a)M.a=M.b;rM()"><span class="chips">${[['hoy','Hoy'],['sem','Semana'],['mes','Mes'],['todo','Todo']].map(r=>`<span class="chip" onclick="setR('${r[0]}')">${r[1]}</span>`).join('')}</span><button class="btn k" onclick="cpM()">📋 Copiar CSV</button></div><div style="text-align:right">${M.t=='Todos'?`<span class="sm">Ingresos</span> <b style="color:var(--grn)">${$$(I)}</b> &nbsp; <span class="sm">Egresos</span> <b style="color:var(--red)">${$$(E)}</b>`:`<span class="sm">Total ${M.t=='Ingreso'?'ingresos':'egresos'} (${LF.length} mov.)</span> <b style="font-size:22px;color:var(--${M.t=='Ingreso'?'grn':'red'})">${$$(SF)}</b>`}</div></div>
 <div class="card"><div class="ttl">Movimientos</div><div class="tw"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Descripción</th><th>Medio</th><th class="r">Valor</th><th class="r">Ganancia (${GP()}%)</th><th></th></tr></thead><tbody>${LF.slice(0,200).map(x=>`<tr><td>${x.f}</td><td style="color:var(--${x.t=='Ingreso'?'grn':'red'});font-weight:700">${x.t}</td><td>${esc(x.c)}</td><td>${esc(x.d||'')}</td><td>${esc(x.p)}</td><td class="r" style="color:var(--${x.t=='Ingreso'?'grn':'red'})">${x.t=='Egreso'?'−':''}${$$(x.v)}</td><td class="r" style="color:var(--grn);font-weight:700">${GV(x)?$$(x.v*GP()/100):'<span class="sm">—</span>'}</td><td>${x.k=='s'?'<span class="sm">🔒 automático</span>':`<button class="ic" onclick="delM(${x.id})">${pend=='m'+x.id?'¿Eliminar?':'🗑'}</button>`}</td></tr>`).join('')||'<tr><td colspan="8" class="sm">Sin movimientos en el período</td></tr>'}</tbody><tfoot><tr><td colspan="6" class="r"><b>Ganancia total (${GP()}% de las ventas)</b></td><td class="r"><b style="color:var(--grn)">${$$(GG)}</b></td><td></td></tr></tfoot></table></div>
 <p class="sm">Las ventas de contado se cargan solas como ingresos al registrarlas. Las ventas a crédito entran como ingreso cuando registres el cobro con la categoría “Cobro de crédito”.</p></div>`}
+/* filtro de Contabilidad por mes */
+function mMesSel(){const ms=[...new Set([...S.sales.map(x=>String(x.f).slice(0,7)),...S.mov.map(x=>String(x.f).slice(0,7)),today().slice(0,7)])].sort().reverse(),sel=ms.find(m=>M.a==m+'-01'&&M.b==rMonthEnd(m))||'';
+return`<select onchange="mMes(this.value)" style="min-width:170px"><option value="">Elegir mes…</option>${ms.map(m=>`<option value="${m}" ${m==sel?'selected':''}>${cmpName(m)}</option>`).join('')}</select>`}
+function mMes(m){if(!m)return;M.a=m+'-01';M.b=rMonthEnd(m);rM()}
 function cpM(){const rows=['fecha,tipo,categoria,descripcion,medio,valor'];movs().filter(x=>!M.t||M.t=='Todos'||x.t==M.t).forEach(x=>rows.push([x.f,x.t,x.c,x.d||'',x.p,x.v].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')));try{navigator.clipboard.writeText(rows.join('\n')).then(()=>toast('CSV copiado, pégalo en Excel'),()=>toast('No se pudo copiar'))}catch(e){toast('No se pudo copiar')}}
 /* ---------- COMPROBANTE (FACTURA PDF) ---------- */
 var INV=null;
@@ -354,7 +653,7 @@ $('#gi').innerHTML=`<div class="card"><div class="ttl">📦 Inventario de gaseos
 var GXF=null,GXQ={};
 function rGx(){if(!GXF)GXF=today();const bs=(S.gin||[]).slice().sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:b.id-a.id).slice(0,15);
 $('#gx').innerHTML=`<div class="card"><div class="ttl">⬇ Ingresar al inventario (entrada de gaseosas)</div><div class="row" style="margin-bottom:8px;align-items:flex-end"><div><label class="f">Fecha de ingreso</label><input type="date" value="${GXF}" onchange="GXF=this.value||GXF"></div><span class="sm">Escribe cuántas unidades entraron de cada producto y presiona Guardar ingreso.</span></div>
-<div class="tw"><table class="cal"><thead><tr><th>Producto</th><th class="c">Cant.</th></tr></thead><tbody>${S.gp.map(p=>`<tr><td>${esc(p.n)}</td><td class="c"><input type="number" min="0" inputmode="numeric" value="${GXQ[p.id]||''}" placeholder="0" style="width:70px;text-align:center" oninput="GXQ[${p.id}]=Math.max(0,Math.floor(+this.value)||0)"></td></tr>`).join('')}</tbody></table></div>
+<div class="tw"><table class="cal gxt"><thead><tr><th>Producto</th><th class="c">Cant.</th></tr></thead><tbody>${S.gp.map(p=>`<tr><td>${esc(p.n)}</td><td class="c"><input type="number" min="0" inputmode="numeric" value="${GXQ[p.id]||''}" placeholder="0" style="width:70px;text-align:center" oninput="GXQ[${p.id}]=Math.max(0,Math.floor(+this.value)||0)"></td></tr>`).join('')}</tbody></table></div>
 <div class="row" style="margin-top:8px"><button class="btn g" onclick="gxSave()">💾 Guardar ingreso</button><button class="btn k" onclick="GXQ={};rGx()">Limpiar</button></div>
 ${bs.length?`<div class="ttl" style="margin-top:14px">Ingresos registrados</div><div class="tw"><table class="cal"><tbody>${bs.map(b=>{const it=Object.entries(b.items).map(([k,q])=>{const p=S.gp.find(x=>x.id==k);return q+'× '+(p?esc(p.n):'(producto eliminado)')});return`<tr><td style="white-space:nowrap">${b.f}</td><td class="sm">${it.join(' · ')}</td><td class="c" style="white-space:nowrap"><b>${Object.values(b.items).reduce((a,q)=>a+q,0)}</b> u.</td><td><button class="ic" onclick="gxDel(${b.id})">${pend=='x'+b.id?'¿Eliminar?':'🗑'}</button></td></tr>`}).join('')}</tbody></table></div>`:''}</div>`}
 function gxSave(){const items={};Object.entries(GXQ).forEach(([k,q])=>{if(q>0)items[k]=q});if(!Object.keys(items).length)return toast('Escribe al menos una cantidad');S.gin=S.gin||[];S.gin.push({id:Date.now(),f:GXF||today(),items});GXQ={};save();rGx();rGi();toast('✅ Ingreso guardado en el inventario')}
@@ -363,7 +662,7 @@ var GV={q:{},f:''};
 function gvOpen(){gInit();GV={q:{},f:GF};gvRender();$('#gvm').style.display='flex'}
 function gvClose(){$('#gvm').style.display='none'}
 function gvRender(){$('#gvb').innerHTML=`<div class="row" style="margin-bottom:8px;align-items:flex-end"><div><label class="f">Fecha de la venta</label><input type="date" value="${GV.f}" onchange="GV.f=this.value||GV.f;$('#gvd').textContent=gDow(GV.f)"></div><b id="gvd" style="text-transform:capitalize">${gDow(GV.f)}</b></div>
-<div class="tw" style="max-height:52vh;overflow-y:auto"><table class="cal"><thead><tr><th>Producto</th><th class="c">Stock actual</th><th class="c">Cantidad<br><span class="sm" style="font-weight:400">(hay en nevera)</span></th><th class="c">Vendidas</th><th class="r">Valor</th><th class="r">Subtotal</th></tr></thead><tbody>${S.gp.map(p=>`<tr><td>${esc(p.n)}</td><td class="c" id="gvs${p.id}">${gStock(p)}</td><td class="c"><input type="number" min="0" inputmode="numeric" placeholder="—" style="width:70px;text-align:center" oninput="gvQ(${p.id},this.value)"></td><td class="c" id="gvx${p.id}" style="color:var(--grn);font-weight:700;font-size:15px">—</td><td class="r" style="white-space:nowrap">${$$(p.v)}</td><td class="r" id="gvt${p.id}" style="white-space:nowrap">$ 0</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3" class="r"><b>TOTAL</b></td><td class="c" id="gvu" style="color:var(--grn)"><b>0</b></td><td></td><td class="r" id="gvv" style="white-space:nowrap"><b>$ 0</b></td></tr></tfoot></table></div>
+<div class="tw" style="max-height:52vh;overflow-y:auto"><table class="cal gvq"><thead><tr><th>Producto</th><th class="c">Stock actual</th><th class="c">Cantidad<br><span class="sm" style="font-weight:400">(hay en nevera)</span></th><th class="c">Vendidas</th><th class="r">Valor</th><th class="r">Subtotal</th></tr></thead><tbody>${S.gp.map(p=>`<tr><td>${esc(p.n)}</td><td class="c" id="gvs${p.id}">${gStock(p)}</td><td class="c"><input type="number" min="0" inputmode="numeric" placeholder="—" style="width:70px;text-align:center" oninput="gvQ(${p.id},this.value)"></td><td class="c" id="gvx${p.id}" style="color:var(--grn);font-weight:700;font-size:15px">—</td><td class="r" style="white-space:nowrap">${$$(p.v)}</td><td class="r" id="gvt${p.id}" style="white-space:nowrap">$ 0</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3" class="r"><b>TOTAL</b></td><td class="c" id="gvu" style="color:var(--grn)"><b>0</b></td><td></td><td class="r" id="gvv" style="white-space:nowrap"><b>$ 0</b></td></tr></tfoot></table></div>
 <p class="sm" id="gvw" style="margin:6px 0 0;color:#d97706"></p><div class="row" style="margin-top:10px"><button class="btn g" onclick="gvOk()">✔ Registrar venta</button><button class="btn k" onclick="gvClose()">Cancelar</button></div><p class="sm" style="margin:8px 0 0">En <b>Cantidad</b> escribe lo que HAY en la nevera al contar. <b>Vendidas</b> (número verde) = stock actual − cantidad, y el <b>Subtotal</b> es valor × vendidas. Se suman a la contabilidad de gaseosas y se descuentan del inventario, que queda igual a lo que contaste. Los productos que dejes en blanco no se tocan.</p>`}
 function gvQ(id,v){const p=S.gp.find(x=>x.id==id);if(v===''||v===null)delete GV.q[id];else GV.q[id]=Math.max(0,Math.floor(+v)||0);
 const st=gStock(p),q=GV.q[id],has=q!==undefined,sold=has?Math.max(0,st-q):0;
@@ -507,7 +806,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#cdm')&&$('#cdm')
 /* ---------- CONFIG ---------- */
 function vC(){$('#app').innerHTML=`<div class="card"><label class="f">Vendedores (uno por línea)</label><textarea id="cv" rows="5" style="width:100%;max-width:320px">${esc(S.vend.join('\n'))}</textarea>
 <label class="f" style="margin-top:12px">Impuesto sobre la venta (%)</label><input id="ct" type="number" min="0" value="${S.tax}" style="width:100px"><label class="f" style="margin-top:12px">Porcentaje de ganancia sobre las ventas (%)</label><input id="cg" type="number" min="0" max="100" step="0.1" value="${GP()}" style="width:100px"><p class="sm" style="margin:4px 0 0">Se usa en la columna “Ganancia” de Contabilidad.</p><br><br><b>Datos del negocio (para el comprobante)</b><div class="row" style="margin-top:8px;align-items:flex-end"><div><label class="f">Nombre · línea pequeña</label><input id="bn1" value="${esc(S.biz.n1||'')}" style="width:200px"></div><div><label class="f">Nombre · línea grande</label><input id="bn2" value="${esc(S.biz.n2||'')}" style="width:200px"></div><div><label class="f">Eslogan</label><input id="bsl" value="${esc(S.biz.slogan||'')}" style="width:230px"></div><div><label class="f">NIT / Cédula</label><input id="bnit" value="${esc(S.biz.nit)}" style="width:150px"></div><div><label class="f">Teléfono</label><input id="btel" value="${esc(S.biz.tel)}" style="width:140px"></div></div><div class="row" style="margin-top:8px"><div><label class="f">Dirección</label><input id="bdir" value="${esc(S.biz.dir)}" style="width:300px"></div><div><label class="f">Mensaje final</label><input id="bmsg" value="${esc(S.biz.msg)}" style="width:260px"></div></div><div class="row" style="margin-top:12px;align-items:center"><img id="lp" src="${document.querySelector('img.lg').src}" style="height:64px;background:#1f1f1f;border-radius:6px;padding:4px"><div><label class="f">Logo del negocio</label><input type="file" accept="image/*" onchange="logoF(this)"><label style="display:block;margin-top:6px"><input type="checkbox" id="lw" checked> Quitar fondo blanco del logo</label><button class="btn k" style="margin-top:6px" onclick="logo0()">Restaurar logo original</button></div></div><div class="row" style="margin-top:8px"><div><label class="f">Correo para enviar comprobantes y respaldos</label><input id="bml" type="email" value="${esc(S.mail||'')}" placeholder="correo@ejemplo.com" style="width:300px"></div></div><label style="display:block;margin:10px 0 0"><input type="checkbox" id="cj" ${S.mailJson!==false?'checked':''}> Adjuntar también el respaldo (.json) al enviar el comprobante</label><label style="display:block;margin:12px 0"><input type="checkbox" id="cs" ${S.showInv!==false?'checked':''}> Mostrar el comprobante al registrar cada venta</label><button class="btn g" onclick="sc()">Guardar</button></div>
-<div id="cc"></div><div id="bk"></div><div class="card"><b>Datos en la nube</b><p class="sm">☁️ Todo lo que registras se guarda en la nube y se comparte con los equipos que tengan sesión iniciada. Sesión actual: <b>${esc(CL.user?CL.user.email:'')}</b>.</p><button class="btn k" onclick="cloudLogout()">Cerrar sesión</button></div>`;rCC();rBK()}
+<div id="cc"></div><div id="bk"></div><div class="card"><b>🔒 PIN de ingreso</b><p class="sm">El sistema pide este PIN cada vez que se abre. Es el mismo en todos los equipos.</p><div class="row" style="align-items:flex-end"><div><label class="f">PIN actual</label><input id="pn0" type="password" inputmode="numeric" autocomplete="off" maxlength="6" oninput="pnNum(this)" style="width:110px"></div><div><label class="f">PIN nuevo (4 a 6 números)</label><input id="pn1" type="password" inputmode="numeric" autocomplete="off" maxlength="6" oninput="pnNum(this)" style="width:150px"></div><div><label class="f">Repite el PIN nuevo</label><input id="pn2" type="password" inputmode="numeric" autocomplete="off" maxlength="6" oninput="pnNum(this)" style="width:150px" onkeydown="if(event.key=='Enter')pinChange()"></div><button class="btn g" onclick="pinChange()">Cambiar PIN</button><button class="btn k" onclick="pinLockNow()">🔒 Bloquear ahora</button></div><p id="pnm" class="sm" style="min-height:18px;margin:8px 0 0"></p></div><div class="card"><b>Datos en la nube</b><p class="sm">☁️ Todo lo que registras se guarda en la nube y se comparte con los equipos que tengan sesión iniciada. Sesión actual: <b>${esc(CL.user?CL.user.email:'')}</b>.</p><button class="btn k" onclick="cloudLogout()">Cerrar sesión</button></div>`;rCC();rBK()}
 /* ---------- RESPALDO ---------- */
 let BK=null,skipRem=false;
 var AF={h:null,st:'off'},AFP=null,afT=0;
@@ -615,6 +914,38 @@ mpInit()}
 function initS(){if(!CL.cfgExists){const d=defS();S.p=d.p;S.vend=d.vend;S.tax=d.tax}ensureS()}
 async function allocSeq(){const F=FB,loc=Math.max(S.seq||1,...S.sales.map(s=>s.id+1));
 try{return await F.runTransaction(F.db,async tx=>{const ref=F.doc(F.db,'meta','counters'),d=await tx.get(ref),cur=d.exists()?(+d.data().seq||1):1,n=Math.max(cur,loc);tx.set(ref,{seq:n+1},{merge:true});return n})}catch(e){return loc}}
+/* ---------- PIN DE INGRESO ---------- */
+var PL={m:'enter',buf:'',first:'',fails:0,until:0};
+function pinRnd(){const a=new Uint8Array(8);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<8;i++)a[i]=Math.floor(Math.random()*256);return[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function pinHash(pin,salt,fb){const t=salt+':'+pin;if(!fb&&window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return'x'+h.toString(16)}
+async function pinOk(pin){return!!(S.pin&&S.pin.h&&await pinHash(pin,S.pin.s,S.pin.h[0]=='x')===S.pin.h)}
+async function pinMake(pin){const s=pinRnd(),fb=!(window.crypto&&crypto.subtle);return{s,h:await pinHash(pin,s,fb),n:pin.length}}
+function pinMsg(m){const e=$('#plm');if(e)e.textContent=m||''}
+function pinDraw(){const n=PL.m=='enter'&&S.pin?S.pin.n:6;let h='';for(let i=0;i<n;i++)h+=`<span style="width:14px;height:14px;border-radius:50%;border:2px solid var(--mut);background:${i<PL.buf.length?'var(--tx)':'transparent'}"></span>`;$('#pld').innerHTML=h}
+function pinTxt(){const T={enter:['Ingresa tu PIN','Escríbelo para entrar al sistema.'],new:['Crea tu PIN','Elige un PIN de 4 a 6 números y presiona OK.'],confirm:['Repite tu PIN','Escríbelo otra vez y presiona OK para confirmar.']}[PL.m];
+$('#plt').textContent=T[0];$('#pls').textContent=T[1];$('#plf').innerHTML=PL.m=='enter'?'<a href="#" class="sm" onclick="pinForgot();return false">¿Olvidaste el PIN?</a>':''}
+function pinKeys(){$('#plk').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','OK'].map(k=>`<button class="btn ${k=='OK'?'g':'k'}" style="padding:14px 0;font-size:20px" onclick="pinKey('${k}')">${k}</button>`).join('')}
+function pinShow(){const i=document.querySelector('img.lg'),l=$('#pli');if(l&&i)l.src=i.src;pinKeys();pinTxt();pinDraw();pinMsg('');$('#pinl').style.display='flex'}
+function pinGate(){let r=null;try{r=sessionStorage.getItem('pinreset')}catch(e){}PL={m:(!S.pin||!S.pin.h||r)?'new':'enter',buf:'',first:'',fails:0,until:0};pinShow()}
+function pinLockNow(){if(!S.pin||!S.pin.h)return toast('Primero crea un PIN');PL={m:'enter',buf:'',first:'',fails:0,until:0};pinShow()}
+function pinKey(k){if(PL.until>Date.now())return pinMsg('Espera unos segundos e intenta de nuevo.');
+if(k=='⌫')PL.buf=PL.buf.slice(0,-1);else if(k=='OK')return pinSubmit();else if(PL.buf.length<6)PL.buf+=k;
+pinMsg('');pinDraw();if(PL.m=='enter'&&S.pin&&PL.buf.length==S.pin.n)pinSubmit()}
+async function pinSubmit(){const b=PL.buf;
+if(PL.m=='enter'){if(await pinOk(b)){$('#pinl').style.display='none';PL.buf='';return}
+PL.buf='';PL.fails++;if(PL.fails>=5){PL.until=Date.now()+30000;PL.fails=0;pinMsg('Demasiados intentos. Espera 30 segundos.')}else pinMsg('PIN incorrecto.');pinDraw();return}
+if(!/^\d{4,6}$/.test(b))return pinMsg('El PIN debe tener de 4 a 6 números.');
+if(PL.m=='new'){PL.first=b;PL.buf='';PL.m='confirm';pinTxt();pinDraw();pinMsg('');return}
+if(b!==PL.first){PL.m='new';PL.first='';PL.buf='';pinTxt();pinDraw();pinMsg('Los PIN no coinciden. Empieza de nuevo.');return}
+S.pin=await pinMake(b);save();try{sessionStorage.removeItem('pinreset')}catch(e){}PL.buf='';$('#pinl').style.display='none';toast('🔒 PIN guardado')}
+function pinForgot(){if(!confirm('Para crear un PIN nuevo se cerrará la sesión y tendrás que entrar de nuevo con tu correo y contraseña. ¿Continuar?'))return;try{sessionStorage.setItem('pinreset','1')}catch(e){}cloudLogout()}
+document.addEventListener('keydown',e=>{const o=$('#pinl');if(!o||o.style.display!='flex')return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key=='Backspace')pinKey('⌫');else if(e.key=='Enter')pinKey('OK');else return;e.preventDefault();e.stopPropagation()},true);
+function pnNum(el){el.value=el.value.replace(/\D/g,'').slice(0,6)}
+async function pinChange(){const m=$('#pnm'),a=$('#pn0').value,b=$('#pn1').value,c=$('#pn2').value,say=(t,ok)=>{m.textContent=t;m.style.color=ok?'var(--grn)':'var(--red)'};
+if(S.pin&&S.pin.h&&!(await pinOk(a)))return say('El PIN actual no es correcto.');
+if(!/^\d{4,6}$/.test(b))return say('El PIN nuevo debe tener de 4 a 6 números.');
+if(b!==c)return say('El PIN nuevo y su repetición no coinciden.');
+S.pin=await pinMake(b);save();['pn0','pn1','pn2'].forEach(id=>$('#'+id).value='');say('✅ PIN cambiado. Se usará la próxima vez que abras el sistema.',1)}
 /* conexión */
 function lgMsg(m){const e=$('#lgm');if(e)e.textContent=m||''}
 function lgForm(on){const f=$('#lgf');if(f)f.style.display=on?'block':'none'}
@@ -629,7 +960,7 @@ showLogin(c=='permission-denied'?'Tu correo no tiene permiso para usar este sist
 function cloudBoot(){const F=FB;CL.ready=false;S={};CL.last={};CL.lastObj={};CL.lastCfg={};CL.unsubs.forEach(u=>{try{u()}catch(e){}});CL.unsubs=[];
 lgForm(false);lgMsg('Cargando los datos de la nube...');
 const need={};let booted=false;
-const boot=()=>{if(booted)return;booted=true;initS();CL.ready=true;hideLogin();setStatus();cloudFlush();go('v')};
+const boot=()=>{if(booted)return;booted=true;initS();CL.ready=true;pinGate();hideLogin();setStatus();cloudFlush();go('v')};
 const check=()=>{if(!booted&&COLS.every(c=>need[c])&&need.cfg&&need.meta)boot()};
 const srv=snap=>!snap.metadata.fromCache||(typeof navigator!='undefined'&&navigator.onLine===false);
 COLS.forEach(col=>CL.unsubs.push(F.onSnapshot(F.collection(F.db,col),{includeMetadataChanges:true},snap=>{let ch=false;snap.docChanges().forEach(d=>{if(applyDoc(col,d.doc.id,d.doc.data(),d.type=='removed'))ch=true});
